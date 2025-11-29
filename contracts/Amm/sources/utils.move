@@ -1,4 +1,4 @@
-module 0xA11CE::utils {
+module amm::utils {
     /// floor(a * b / c) – no overflow protection (fine for hackathon if you keep numbers sane)
     public fun mul_div_u128(a: u128, b: u128, c: u128): u128 {
         (a * b) / c

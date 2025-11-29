@@ -1,12 +1,13 @@
-module 0xA11CE::PoolFactory {
+module amm::PoolFactory {
     use std::vector;
     use std::option::{Self, Option};
     use sui::object::{Self, UID};
     use sui::tx_context::{Self, TxContext};
     use sui::transfer;
     use sui::event;
-    use 0xA11CE::LiquidityPool;
-    use 0xA11CE::LPPositionNFT;
+    use amm::LiquidityPool;
+    use amm::FeeDistributor;
+    use amm::LPPositionNFT;
 
     /// PoolInfo - light registry entry for a created pool
     public struct PoolInfo has copy, drop, store {
@@ -22,6 +23,8 @@ module 0xA11CE::PoolFactory {
         owner: address,
         pools: vector<PoolInfo>,
         next_pool_id: u64,
+        // Deprecated: protocol fee accumulation now handled by FeeDistributor
+        // Kept for backward compatibility; not used.
         protocol_fee_accum_x: u128,
         protocol_fee_accum_y: u128,
     }
@@ -39,6 +42,13 @@ module 0xA11CE::PoolFactory {
     const EPOOL_EXISTS: u64 = 2;
     const EINVALID_FEE: u64 = 3;
     const EPOOL_NOT_FOUND: u64 = 4;
+
+    /// Event emitted when protocol fees are claimed via Factory
+    public struct ProtocolFeesClaimed has copy, drop {
+        pool_addr: address,
+        amount_x: u128,
+        amount_y: u128,
+    }
 
     public fun initialize(ctx: &mut TxContext) {
         let factory = Factory {
@@ -154,5 +164,17 @@ module 0xA11CE::PoolFactory {
     /// Get pool count
     public fun get_pool_count(factory: &Factory): u64 {
         vector::length(&factory.pools)
+    }
+
+    /// Claim protocol fees for a given pool through the Factory (owner-only)
+    public entry fun claim_protocol_fees(
+        factory: &Factory,
+        fee_store: &mut FeeDistributor::FeeStore,
+        pool_addr: address,
+        ctx: &mut TxContext
+    ) {
+        assert!(tx_context::sender(ctx) == factory.owner, ENOT_OWNER);
+        let (amount_x, amount_y) = FeeDistributor::claim_protocol_fees(fee_store, pool_addr);
+        event::emit(ProtocolFeesClaimed { pool_addr, amount_x, amount_y });
     }
 }

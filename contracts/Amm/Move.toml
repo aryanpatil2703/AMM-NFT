@@ -1,36 +1,9 @@
-# Move.toml — Sui AMM package configuration
-# Place at the root of your Move package (e.g. /contracts/Move.toml)
-# Replace 0xA11CE with your actual package address before publishing,
-# or keep it as a placeholder for local development.
-
 [package]
 name = "sui-amm"
 version = "0.1.0"
-authors = ["Aryan Patil <you@example.com>"]
-description = "Decentralized AMM with NFT-based LP positions (CPMM + StableSwap) for Sui"
-license = "MIT"
 edition = "2024"
+authors = ["Aryan Patil <aryanpatil2703@gmail.com>"]
+license = "MIT"
 
-# Where the Move sources live (adjust if your layout differs)
-# Usually Move sources are in `sources/` under the package directory.
-# If your repo keeps modules in separate subfolders (e.g. contracts/*),
-# make sure your Move build tool uses this package directory or move sources accordingly.
-source-dir = "sources"
-
-# Address aliases used in your modules. Map human-friendly names to
-# concrete addresses. Replace 0xA11CE with your deploy address.
 [addresses]
-amm = "0xA11CE"
-std = "0x1"
-# If you use Sui stdlib packages, map them here (example placeholders):
-sui_framework = "0x1"
-
-# Optional: dependency entries if using other Move packages.
-# Keep empty for now; add if you depend on other published packages.
-[dependencies]
-# Example (commented):
-# sui-framework = { git = "https://github.com/MystenLabs/sui.git", rev = "..." }
-
-[build]
-# Default build configuration (no-op placeholders)
-# You may add build scripts or options specific to your CI
+amm = "0x0"

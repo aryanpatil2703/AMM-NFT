@@ -1,9 +1,9 @@
-module 0xA11CE::FeeDistributor {
+module amm::FeeDistributor {
     use std::vector;
     use sui::object::{Self, UID};
     use sui::tx_context::{Self, TxContext};
     use sui::transfer;
-    use 0xA11CE::utils;
+    use amm::utils;
 
     // Pool-level fee bookkeeping (now includes creator fees)
     public struct PoolFees has copy, drop, store {
@@ -16,7 +16,8 @@ module 0xA11CE::FeeDistributor {
         creator_accrued_y: u128,   // newly added
     }
 
-    public struct FeeStore has key {
+    // Global fee store shared across transactions (needs 'store' ability to be shared)
+    public struct FeeStore has key, store {
         id: UID,
         pools: vector<PoolFees>,
     }
@@ -30,7 +31,7 @@ module 0xA11CE::FeeDistributor {
             id: object::new(ctx),
             pools: vector::empty<PoolFees>()
         };
-        transfer::transfer(store, tx_context::sender(ctx));
+        transfer::public_share_object(store);
     }
 
     /*
@@ -149,6 +150,35 @@ module 0xA11CE::FeeDistributor {
         } else {
             (0u128, 0u128)
         }
+    }
+
+    /// Auto-compound LP fees: claim fees and return them to be reinvested into the pool
+    /// This allows LPs to automatically compound their returns without manual claiming
+    /// Returns (fee_x, fee_y) which should be added back to the pool as liquidity
+    public fun auto_compound_lp_fees(
+        store: &mut FeeStore,
+        pool_id: address,
+        lp_amount: u128,
+        total_supply: u128
+    ): (u128, u128) {
+        // Same logic as claim_lp_fees, but intended for immediate reinvestment
+        let idx = find_pool_index(&store.pools, pool_id);
+        assert!(idx < vector::length(&store.pools), EPOOL_NOT_FOUND);
+        let pf = vector::borrow_mut(&mut store.pools, idx);
+
+        if (total_supply == 0u128 || lp_amount == 0u128) {
+            return (0u128, 0u128)
+        };
+
+        let compound_x = utils::mul_div_u128(pf.lp_accrued_x, lp_amount, total_supply);
+        let compound_y = utils::mul_div_u128(pf.lp_accrued_y, lp_amount, total_supply);
+
+        assert!(pf.lp_accrued_x >= compound_x && pf.lp_accrued_y >= compound_y, EINSUFFICIENT_FEES);
+
+        pf.lp_accrued_x = pf.lp_accrued_x - compound_x;
+        pf.lp_accrued_y = pf.lp_accrued_y - compound_y;
+
+        (compound_x, compound_y)
     }
 
     fun find_or_create_pool(pools: &mut vector<PoolFees>, pool_id: address): u64 {

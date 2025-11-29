@@ -1,4 +1,5 @@
-module 0xA11CE::SlippageProtection {
+module amm::SlippageProtection {
+    /// Small utility module for slippage / deadline checks used by pools and AMM.
     const E_INSUFFICIENT_OUTPUT: u64 = 1;
     const E_DEADLINE_EXCEEDED: u64 = 2;
     const E_INVALID_PRICE_LIMIT: u64 = 3;
@@ -8,7 +9,7 @@ module 0xA11CE::SlippageProtection {
         assert!(actual >= min_out, E_INSUFFICIENT_OUTPUT);
     }
 
-    /// Check deadline (caller supplies current timestamp or block number).
+    /// Check deadline (caller supplies current timestamp).
     /// If current > deadline, abort.
     public fun check_deadline(current: u64, deadline: u64) {
         assert!(current <= deadline, E_DEADLINE_EXCEEDED);
@@ -23,6 +24,7 @@ module 0xA11CE::SlippageProtection {
         max_price_numer: u128,
         max_price_denom: u128
     ) {
+        // require non-zero amount_out to avoid division-by-zero semantics
         assert!(amount_out > 0u128, E_INVALID_PRICE_LIMIT);
         let lhs = amount_in * max_price_denom;
         let rhs = max_price_numer * amount_out;
@@ -45,7 +47,7 @@ module 0xA11CE::SlippageProtection {
     }
 
     /// Calculate expected output given input and reserves (for slippage calculation)
-    /// Uses constant product formula: output = (input * reserve_out) / (reserve_in + input)
+    /// Uses constant product formula: output = (input_with_fee * reserve_out) / (reserve_in + input_with_fee)
     public fun calculate_expected_output(
         amount_in: u128,
         reserve_in: u128,
@@ -55,10 +57,12 @@ module 0xA11CE::SlippageProtection {
         if (reserve_in == 0u128 || reserve_out == 0u128) {
             return 0u128
         };
+        // "Ideal" output with no price impact assumes linear pricing at current spot
+        // spot price (without fees) = reserve_out / reserve_in
+        // ideal_out_no_fee = amount_in * reserve_out / reserve_in
+        // apply fee afterwards to reflect net tokens user would receive absent slippage
+        let ideal_no_fee = (amount_in * reserve_out) / reserve_in;
         let fee_numer = 10000u128 - (fee_bps as u128);
-        let input_with_fee = (amount_in * fee_numer) / 10000u128;
-        let numerator = input_with_fee * reserve_out;
-        let denominator = reserve_in + input_with_fee;
-        numerator / denominator
+        (ideal_no_fee * fee_numer) / 10000u128
     }
 }

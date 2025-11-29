@@ -1,0 +1,1703 @@
+INCLUDING DEPENDENCY Bridge
+INCLUDING DEPENDENCY SuiSystem
+INCLUDING DEPENDENCY Sui
+INCLUDING DEPENDENCY MoveStdlib
+BUILDING sui-amm
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/StableSwapPool.move:2:23
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use sui::object::{[0m[33mSelf[0m, UID};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/StableSwapPool.move:2:29
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use sui::object::{Self, [0m[33mUID[0m};
+  [0m[34m│[0m                             [0m[33m^^^[0m [0m[33mUnnecessary alias 'UID' for module member 'sui::object::UID'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/StableSwapPool.move:3:27
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/StableSwapPool.move:3:33
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use sui::tx_context::{Self, [0m[33mTxContext[0m};
+  [0m[34m│[0m                                 [0m[33m^^^^^^^^^[0m [0m[33mUnnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/StableSwapPool.move:4:14
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnnecessary alias 'transfer' for module 'sui::transfer'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:29:9
+   [0m[34m│[0m
+[0m[34m29[0m [0m[34m│[0m         [0m[33mpool_id[0m: address,
+   [0m[34m│[0m         [0m[33m^^^^^^^[0m [0m[33mThe 'pool_id' field of the 'StableLiquidityAdded' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:30:9
+   [0m[34m│[0m
+[0m[34m30[0m [0m[34m│[0m         [0m[33mamount_x[0m: u128,
+   [0m[34m│[0m         [0m[33m^^^^^^^^[0m [0m[33mThe 'amount_x' field of the 'StableLiquidityAdded' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:31:9
+   [0m[34m│[0m
+[0m[34m31[0m [0m[34m│[0m         [0m[33mamount_y[0m: u128,
+   [0m[34m│[0m         [0m[33m^^^^^^^^[0m [0m[33mThe 'amount_y' field of the 'StableLiquidityAdded' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:32:9
+   [0m[34m│[0m
+[0m[34m32[0m [0m[34m│[0m         [0m[33mlp_minted[0m: u128,
+   [0m[34m│[0m         [0m[33m^^^^^^^^^[0m [0m[33mThe 'lp_minted' field of the 'StableLiquidityAdded' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:36:9
+   [0m[34m│[0m
+[0m[34m36[0m [0m[34m│[0m         [0m[33mpool_id[0m: address,
+   [0m[34m│[0m         [0m[33m^^^^^^^[0m [0m[33mThe 'pool_id' field of the 'StableLiquidityRemoved' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:37:9
+   [0m[34m│[0m
+[0m[34m37[0m [0m[34m│[0m         [0m[33mlp_burned[0m: u128,
+   [0m[34m│[0m         [0m[33m^^^^^^^^^[0m [0m[33mThe 'lp_burned' field of the 'StableLiquidityRemoved' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:38:9
+   [0m[34m│[0m
+[0m[34m38[0m [0m[34m│[0m         [0m[33mamount_x[0m: u128,
+   [0m[34m│[0m         [0m[33m^^^^^^^^[0m [0m[33mThe 'amount_x' field of the 'StableLiquidityRemoved' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09009][0m[1m: unused struct field[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:39:9
+   [0m[34m│[0m
+[0m[34m39[0m [0m[34m│[0m         [0m[33mamount_y[0m: u128,
+   [0m[34m│[0m         [0m[33m^^^^^^^^[0m [0m[33mThe 'amount_y' field of the 'StableLiquidityRemoved' type is unused[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_field)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./sources/StableSwapPool.move:54:11
+   [0m[34m│[0m
+[0m[34m54[0m [0m[34m│[0m     const [0m[33mE_NO_CONVERGENCE[0m: u64 = 3;
+   [0m[34m│[0m           [0m[33m^^^^^^^^^^^^^^^^[0m [0m[33mThe constant 'E_NO_CONVERGENCE' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:242:12
+    [0m[34m│[0m
+[0m[34m242[0m [0m[34m│[0m     public [0m[33mentry[0m fun swap_x_for_y_entry(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:251:9
+    [0m[34m│[0m
+[0m[34m251[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:293:12
+    [0m[34m│[0m
+[0m[34m293[0m [0m[34m│[0m     public [0m[33mentry[0m fun swap_y_for_x_entry(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:302:9
+    [0m[34m│[0m
+[0m[34m302[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:355:39
+    [0m[34m│[0m
+[0m[34m355[0m [0m[34m│[0m         if (s == 0u128) { return 0u128[0m[33m;[0m };
+    [0m[34m│[0m                           [0m[34m------------[0m[33m^[0m
+    [0m[34m│[0m                           [0m[34m│[0m           [0m[33m│[0m
+    [0m[34m│[0m                           [0m[34m│[0m           [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m                           [0m[34m│[0m           [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m                           [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:387:30
+    [0m[34m│[0m
+[0m[34m387[0m [0m[34m│[0m                 return d_prev[0m[33m;[0m
+    [0m[34m│[0m                 [0m[34m-------------[0m[33m^[0m
+    [0m[34m│[0m                 [0m[34m│[0m            [0m[33m│[0m
+    [0m[34m│[0m                 [0m[34m│[0m            [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m                 [0m[34m│[0m            [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m                 [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:394:22
+    [0m[34m│[0m
+[0m[34m394[0m [0m[34m│[0m                 break[0m[33m;[0m
+    [0m[34m│[0m                 [0m[34m-----[0m[33m^[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[33m│[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m                 [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:418:25
+    [0m[34m│[0m
+[0m[34m418[0m [0m[34m│[0m             return 0u128[0m[33m;[0m
+    [0m[34m│[0m             [0m[34m------------[0m[33m^[0m
+    [0m[34m│[0m             [0m[34m│[0m           [0m[33m│[0m
+    [0m[34m│[0m             [0m[34m│[0m           [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m             [0m[34m│[0m           [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m             [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:423:25
+    [0m[34m│[0m
+[0m[34m423[0m [0m[34m│[0m             return 0u128[0m[33m;[0m
+    [0m[34m│[0m             [0m[34m------------[0m[33m^[0m
+    [0m[34m│[0m             [0m[34m│[0m           [0m[33m│[0m
+    [0m[34m│[0m             [0m[34m│[0m           [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m             [0m[34m│[0m           [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m             [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:438:22
+    [0m[34m│[0m
+[0m[34m438[0m [0m[34m│[0m                 break[0m[33m;[0m
+    [0m[34m│[0m                 [0m[34m-----[0m[33m^[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[33m│[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m                 [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:444:22
+    [0m[34m│[0m
+[0m[34m444[0m [0m[34m│[0m                 break[0m[33m;[0m
+    [0m[34m│[0m                 [0m[34m-----[0m[33m^[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[33m│[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[33mInvalid trailing ';'[0m
+    [0m[34m│[0m                 [0m[34m│[0m    [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+    [0m[34m│[0m                 [0m[34mAny code after this expression will not be reached[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99002][0m[1m: potentially unenforceable custom transfer/share/freeze policy[0m
+    [0m[34m┌─[0m ./sources/StableSwapPool.move:477:16
+    [0m[34m│[0m
+[0m[34m477[0m [0m[34m│[0m     public fun [0m[33mtransfer_pool[0m(pool: StablePool, recipient: address) {
+    [0m[34m│[0m                [0m[33m^^^^^^^^^^^^^[0m [0m[34m----[0m [0m[34mAn instance of a module-private type with a 'store' ability to be transferred coming from here[0m
+    [0m[34m│[0m                [0m[33m│[0m              
+    [0m[34m│[0m                [0m[33mPotential unintended implementation of a custom transfer function.[0m
+[0m[34m478[0m [0m[34m│[0m         transfer::transfer(pool, recipient);
+    [0m[34m│[0m                   [0m[34m--------[0m [0m[34mInstances of a type with a 'store' ability can be transferred using the 'public_transfer' function which often negates the intent of enforcing a custom transfer policy[0m
+    [0m[34m│[0m
+    [0m[34m=[0m A custom transfer policy for a given type is implemented through calling the private 'transfer' function variant in the module defining this type
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(custom_state_change))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./tests/test_slippage.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_slippage.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'object'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_slippage.move:8:28
+  [0m[34m│[0m
+[0m[34m8[0m [0m[34m│[0m     use sui::clock::{Self, [0m[33mClock[0m};
+  [0m[34m│[0m                            [0m[33m^^^^^[0m [0m[33mUnused 'use' of alias 'Clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_slippage.move:9:36
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use amm::LiquidityPool::{Self, [0m[33mPool[0m};
+  [0m[34m│[0m                                    [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'Pool'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/test_slippage.move:111:17
+    [0m[34m│[0m
+[0m[34m111[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:2:14
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use std::[0m[33mvector[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'vector' for module 'std::vector'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:2:14
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use std::[0m[33mvector[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'vector'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This alias does not shadow the built-in type 'vector' in type annotations.
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:3:23
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use sui::object::{[0m[33mSelf[0m, UID};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:3:29
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use sui::object::{Self, [0m[33mUID[0m};
+  [0m[34m│[0m                             [0m[33m^^^[0m [0m[33mUnnecessary alias 'UID' for module member 'sui::object::UID'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:4:27
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:4:33
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::tx_context::{Self, [0m[33mTxContext[0m};
+  [0m[34m│[0m                                 [0m[33m^^^^^^^^^[0m [0m[33mUnnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LiquidityPool.move:5:14
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnnecessary alias 'transfer' for module 'sui::transfer'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/LiquidityPool.move:97:12
+   [0m[34m│[0m
+[0m[34m97[0m [0m[34m│[0m     public [0m[33mentry[0m fun add_liquidity_entry(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:101:9
+    [0m[34m│[0m
+[0m[34m101[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:124:12
+    [0m[34m│[0m
+[0m[34m124[0m [0m[34m│[0m     public [0m[33mentry[0m fun remove_liquidity_entry(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:129:9
+    [0m[34m│[0m
+[0m[34m129[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:171:12
+    [0m[34m│[0m
+[0m[34m171[0m [0m[34m│[0m     public [0m[33mentry[0m fun swap_x_for_y_entry(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:180:9
+    [0m[34m│[0m
+[0m[34m180[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:240:12
+    [0m[34m│[0m
+[0m[34m240[0m [0m[34m│[0m     public [0m[33mentry[0m fun swap_y_for_x_entry(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:249:9
+    [0m[34m│[0m
+[0m[34m249[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99002][0m[1m: potentially unenforceable custom transfer/share/freeze policy[0m
+    [0m[34m┌─[0m ./sources/LiquidityPool.move:333:16
+    [0m[34m│[0m
+[0m[34m333[0m [0m[34m│[0m     public fun [0m[33mtransfer_pool[0m(pool: Pool, recipient: address) {
+    [0m[34m│[0m                [0m[33m^^^^^^^^^^^^^[0m [0m[34m----[0m [0m[34mAn instance of a module-private type with a 'store' ability to be transferred coming from here[0m
+    [0m[34m│[0m                [0m[33m│[0m              
+    [0m[34m│[0m                [0m[33mPotential unintended implementation of a custom transfer function.[0m
+[0m[34m334[0m [0m[34m│[0m         transfer::transfer(pool, recipient);
+    [0m[34m│[0m                   [0m[34m--------[0m [0m[34mInstances of a type with a 'store' ability can be transferred using the 'public_transfer' function which often negates the intent of enforcing a custom transfer policy[0m
+    [0m[34m│[0m
+    [0m[34m=[0m A custom transfer policy for a given type is implemented through calling the private 'transfer' function variant in the module defining this type
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(custom_state_change))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/AMM.move:2:27
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/AMM.move:2:33
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use sui::tx_context::{Self, [0m[33mTxContext[0m};
+  [0m[34m│[0m                                 [0m[33m^^^^^^^^^[0m [0m[33mUnnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/AMM.move:5:14
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/AMM.move:5:14
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'object'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/AMM.move:6:14
+  [0m[34m│[0m
+[0m[34m6[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnnecessary alias 'transfer' for module 'sui::transfer'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/AMM.move:6:14
+  [0m[34m│[0m
+[0m[34m6[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnused 'use' of alias 'transfer'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/AMM.move:26:12
+   [0m[34m│[0m
+[0m[34m26[0m [0m[34m│[0m     public [0m[33mentry[0m fun add_liquidity_with_nft_stable(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/AMM.move:60:12
+   [0m[34m│[0m
+[0m[34m60[0m [0m[34m│[0m     public [0m[33mentry[0m fun add_liquidity_to_position_stable(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./sources/AMM.move:65:9
+   [0m[34m│[0m
+[0m[34m65[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+   [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/AMM.move:73:12
+   [0m[34m│[0m
+[0m[34m73[0m [0m[34m│[0m     public [0m[33mentry[0m fun remove_liquidity_from_position_stable(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./sources/AMM.move:79:9
+   [0m[34m│[0m
+[0m[34m79[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+   [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/AMM.move:91:12
+   [0m[34m│[0m
+[0m[34m91[0m [0m[34m│[0m     public [0m[33mentry[0m fun auto_compound_fees_for_position_stable(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./sources/AMM.move:95:9
+   [0m[34m│[0m
+[0m[34m95[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+   [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/AMM.move:144:12
+    [0m[34m│[0m
+[0m[34m144[0m [0m[34m│[0m     public [0m[33mentry[0m fun add_liquidity_with_nft(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/AMM.move:181:12
+    [0m[34m│[0m
+[0m[34m181[0m [0m[34m│[0m     public [0m[33mentry[0m fun add_liquidity_to_position(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/AMM.move:186:9
+    [0m[34m│[0m
+[0m[34m186[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/AMM.move:196:12
+    [0m[34m│[0m
+[0m[34m196[0m [0m[34m│[0m     public [0m[33mentry[0m fun remove_liquidity_from_position(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/AMM.move:202:9
+    [0m[34m│[0m
+[0m[34m202[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/AMM.move:217:12
+    [0m[34m│[0m
+[0m[34m217[0m [0m[34m│[0m     public [0m[33mentry[0m fun claim_fees_for_position(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/AMM.move:221:9
+    [0m[34m│[0m
+[0m[34m221[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/AMM.move:244:12
+    [0m[34m│[0m
+[0m[34m244[0m [0m[34m│[0m     public [0m[33mentry[0m fun auto_compound_fees_for_position(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/AMM.move:248:9
+    [0m[34m│[0m
+[0m[34m248[0m [0m[34m│[0m         [0m[33mctx[0m: &mut TxContext
+    [0m[34m│[0m         [0m[33m^^^[0m [0m[33mUnused parameter 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/AMM.move:284:12
+    [0m[34m│[0m
+[0m[34m284[0m [0m[34m│[0m     public [0m[33mentry[0m fun swap_with_protection(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:2:14
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use std::[0m[33mvector[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'vector' for module 'std::vector'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:3:23
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use sui::object::{[0m[33mSelf[0m, UID};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:3:29
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use sui::object::{Self, [0m[33mUID[0m};
+  [0m[34m│[0m                             [0m[33m^^^[0m [0m[33mUnnecessary alias 'UID' for module member 'sui::object::UID'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:4:27
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:4:27
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'tx_context'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:4:33
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::tx_context::{Self, [0m[33mTxContext[0m};
+  [0m[34m│[0m                                 [0m[33m^^^^^^^^^[0m [0m[33mUnnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/FeeDistributor.move:5:14
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnnecessary alias 'transfer' for module 'sui::transfer'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/FeeDistributor.move:51:12
+   [0m[34m│[0m
+[0m[34m51[0m [0m[34m│[0m     public [0m[33mentry[0m fun accrue_fees(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/Comprehensive_NFT_Tests.move:9:58
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use amm::LPPositionNFT::{Self, LPPosition, NFTStore, [0m[33mPositionMetadata[0m};
+  [0m[34m│[0m                                                          [0m[33m^^^^^^^^^^^^^^^^[0m [0m[33mUnused 'use' of alias 'PositionMetadata'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_NFT_Tests.move:10:36
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::LiquidityPool::{Self, [0m[33mPool[0m};
+   [0m[34m│[0m                                    [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'Pool'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_NFT_Tests.move:11:37
+   [0m[34m│[0m
+[0m[34m11[0m [0m[34m│[0m     use amm::FeeDistributor::{Self, [0m[33mFeeStore[0m};
+   [0m[34m│[0m                                     [0m[33m^^^^^^^^[0m [0m[33mUnused 'use' of alias 'FeeStore'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_NFT_Tests.move:273:17
+    [0m[34m│[0m
+[0m[34m273[0m [0m[34m│[0m             let [0m[33mmetadata[0m = LPPositionNFT::get_dynamic_metadata(&position, &pool, &fee_store);
+    [0m[34m│[0m                 [0m[33m^^^^^^^^[0m [0m[33mUnused local variable 'metadata'. Consider removing or prefixing with an underscore: '_metadata'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_NFT_Tests.move:324:24
+    [0m[34m│[0m
+[0m[34m324[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 102[0m)] // ENON_ZERO_LP
+    [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^^^[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+    [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_NFT_Tests.move:426:24
+    [0m[34m│[0m
+[0m[34m426[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 101[0m)] // EINSUFFICIENT_LP
+    [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^^^[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+    [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:9:22
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use sui::clock::{[0m[33mSelf[0m, Clock};
+  [0m[34m│[0m                      [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:9:28
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use sui::clock::{Self, [0m[33mClock[0m};
+  [0m[34m│[0m                            [0m[33m^^^^^[0m [0m[33mUnused 'use' of alias 'Clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:10:36
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::LiquidityPool::{Self, [0m[33mPool[0m};
+   [0m[34m│[0m                                    [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'Pool'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:15:11
+   [0m[34m│[0m
+[0m[34m15[0m [0m[34m│[0m     const [0m[33mLP1[0m: address = @0xA11CE;
+   [0m[34m│[0m           [0m[33m^^^[0m [0m[33mThe constant 'LP1' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:16:11
+   [0m[34m│[0m
+[0m[34m16[0m [0m[34m│[0m     const [0m[33mLP2[0m: address = @0xA11CE;
+   [0m[34m│[0m           [0m[33m^^^[0m [0m[33mThe constant 'LP2' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:17:11
+   [0m[34m│[0m
+[0m[34m17[0m [0m[34m│[0m     const [0m[33mTRADER[0m: address = @0xA11CE;
+   [0m[34m│[0m           [0m[33m^^^^^^[0m [0m[33mThe constant 'TRADER' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:192:24
+    [0m[34m│[0m
+[0m[34m192[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 3[0m)] // EINVALID_RATIO
+    [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+    [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:216:13
+    [0m[34m│[0m
+[0m[34m216[0m [0m[34m│[0m         let [0m[33minitial_lp[0m = LiquidityPool::add_liquidity(&mut pool, 10_000u128, 10_000u128);
+    [0m[34m│[0m             [0m[33m^^^^^^^^^^[0m [0m[33mUnused local variable 'initial_lp'. Consider removing or prefixing with an underscore: '_initial_lp'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_AMM_Tests.move:261:24
+    [0m[34m│[0m
+[0m[34m261[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 1[0m)] // EZERO_LP_SUPPLY
+    [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+    [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+    [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:2:14
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use std::[0m[33mvector[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'vector' for module 'std::vector'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:2:14
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use std::[0m[33mvector[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'vector'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This alias does not shadow the built-in type 'vector' in type annotations.
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:3:23
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use std::string::{[0m[33mSelf[0m, String};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'string'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:3:29
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use std::string::{Self, [0m[33mString[0m};
+  [0m[34m│[0m                             [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'String'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:4:23
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::object::{[0m[33mSelf[0m, UID};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:4:29
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::object::{Self, [0m[33mUID[0m};
+  [0m[34m│[0m                             [0m[33m^^^[0m [0m[33mUnnecessary alias 'UID' for module member 'sui::object::UID'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:5:27
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:5:27
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'tx_context'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:5:33
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::tx_context::{Self, [0m[33mTxContext[0m};
+  [0m[34m│[0m                                 [0m[33m^^^^^^^^^[0m [0m[33mUnnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/LPPositionNFT.move:6:14
+  [0m[34m│[0m
+[0m[34m6[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnnecessary alias 'transfer' for module 'sui::transfer'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99002][0m[1m: potentially unenforceable custom transfer/share/freeze policy[0m
+   [0m[34m┌─[0m ./sources/LPPositionNFT.move:66:16
+   [0m[34m│[0m
+[0m[34m66[0m [0m[34m│[0m     public fun [0m[33mtransfer_position[0m(position: LPPosition, recipient: address) {
+   [0m[34m│[0m                [0m[33m^^^^^^^^^^^^^^^^^[0m [0m[34m--------[0m [0m[34mAn instance of a module-private type with a 'store' ability to be transferred coming from here[0m
+   [0m[34m│[0m                [0m[33m│[0m                  
+   [0m[34m│[0m                [0m[33mPotential unintended implementation of a custom transfer function.[0m
+[0m[34m67[0m [0m[34m│[0m         transfer::transfer(position, recipient);
+   [0m[34m│[0m                   [0m[34m--------[0m [0m[34mInstances of a type with a 'store' ability can be transferred using the 'public_transfer' function which often negates the intent of enforcing a custom transfer policy[0m
+   [0m[34m│[0m
+   [0m[34m=[0m A custom transfer policy for a given type is implemented through calling the private 'transfer' function variant in the module defining this type
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(custom_state_change))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LPPositionNFT.move:136:9
+    [0m[34m│[0m
+[0m[34m136[0m [0m[34m│[0m         [0m[33mcurrent_x[0m: u128,
+    [0m[34m│[0m         [0m[33m^^^^^^^^^[0m [0m[33mUnused parameter 'current_x'. Consider removing or prefixing with an underscore: '_current_x'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LPPositionNFT.move:137:9
+    [0m[34m│[0m
+[0m[34m137[0m [0m[34m│[0m         [0m[33mcurrent_y[0m: u128,
+    [0m[34m│[0m         [0m[33m^^^^^^^^^[0m [0m[33mUnused parameter 'current_y'. Consider removing or prefixing with an underscore: '_current_y'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./sources/LPPositionNFT.move:280:13
+    [0m[34m│[0m
+[0m[34m280[0m [0m[34m│[0m         let [0m[33mprice_ratio[0m = if (reserve_y == 0u128) { 0u128 }
+    [0m[34m│[0m             [0m[33m^^^^^^^^^^^[0m [0m[33mUnused local variable 'price_ratio'. Consider removing or prefixing with an underscore: '_price_ratio'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:9:28
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use sui::clock::{Self, [0m[33mClock[0m};
+  [0m[34m│[0m                            [0m[33m^^^^^[0m [0m[33mUnused 'use' of alias 'Clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:11:36
+   [0m[34m│[0m
+[0m[34m11[0m [0m[34m│[0m     use amm::LiquidityPool::{Self, [0m[33mPool[0m};
+   [0m[34m│[0m                                    [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'Pool'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:12:36
+   [0m[34m│[0m
+[0m[34m12[0m [0m[34m│[0m     use amm::LPPositionNFT::{Self, [0m[33mLPPosition[0m, NFTStore};
+   [0m[34m│[0m                                    [0m[33m^^^^^^^^^^[0m [0m[33mUnused 'use' of alias 'LPPosition'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:12:48
+   [0m[34m│[0m
+[0m[34m12[0m [0m[34m│[0m     use amm::LPPositionNFT::{Self, LPPosition, [0m[33mNFTStore[0m};
+   [0m[34m│[0m                                                [0m[33m^^^^^^^^[0m [0m[33mUnused 'use' of alias 'NFTStore'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:18:11
+   [0m[34m│[0m
+[0m[34m18[0m [0m[34m│[0m     const [0m[33mLP2[0m: address = @0xA2;
+   [0m[34m│[0m           [0m[33m^^^[0m [0m[33mThe constant 'LP2' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:19:11
+   [0m[34m│[0m
+[0m[34m19[0m [0m[34m│[0m     const [0m[33mTRADER1[0m: address = @0xB1;
+   [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33mThe constant 'TRADER1' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:20:11
+   [0m[34m│[0m
+[0m[34m20[0m [0m[34m│[0m     const [0m[33mTRADER2[0m: address = @0xB2;
+   [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33mThe constant 'TRADER2' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;9merror[E01002][0m[1m: unexpected token[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:32:9
+   [0m[34m│[0m
+[0m[34m32[0m [0m[34m│[0m         [0m[31mlet[0m mut scenario = ts::begin(ADMIN);
+   [0m[34m│[0m         [0m[31m^^^[0m
+   [0m[34m│[0m         [0m[31m│[0m
+   [0m[34m│[0m         [0m[31mUnexpected 'let'[0m
+   [0m[34m│[0m         [0m[34mExpected a module member: 'use', 'friend', 'const', 'fun', 'struct', or 'enum'[0m
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:211:29
+    [0m[34m│[0m
+[0m[34m211[0m [0m[34m│[0m             let (lp1_fee_x, [0m[33mlp1_fee_y[0m) = FeeDistributor::claim_lp_fees(
+    [0m[34m│[0m                             [0m[33m^^^^^^^^^[0m [0m[33mUnused local variable 'lp1_fee_y'. Consider removing or prefixing with an underscore: '_lp1_fee_y'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:218:29
+    [0m[34m│[0m
+[0m[34m218[0m [0m[34m│[0m             let (lp2_fee_x, [0m[33mlp2_fee_y[0m) = FeeDistributor::claim_lp_fees(
+    [0m[34m│[0m                             [0m[33m^^^^^^^^^[0m [0m[33mUnused local variable 'lp2_fee_y'. Consider removing or prefixing with an underscore: '_lp2_fee_y'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:375:21
+    [0m[34m│[0m
+[0m[34m375[0m [0m[34m│[0m             let mut [0m[33mfee_store[0m = ts::take_shared<FeeDistributor::FeeStore>(&scenario);
+    [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^^^^^^[0m [0m[33mThe variable 'fee_store' is never used mutably[0m
+    [0m[34m│[0m                 [0m[34m│[0m    
+    [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Integration_Tests.move:409:17
+    [0m[34m│[0m
+[0m[34m409[0m [0m[34m│[0m             let [0m[33mil_bps[0m = LPPositionNFT::calculate_impermanent_loss(
+    [0m[34m│[0m                 [0m[33m^^^^^^[0m [0m[33mUnused local variable 'il_bps'. Consider removing or prefixing with an underscore: '_il_bps'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:2:14
+  [0m[34m│[0m
+[0m[34m2[0m [0m[34m│[0m     use std::[0m[33mvector[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'vector' for module 'std::vector'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:3:23
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use std::option::{[0m[33mSelf[0m, Option};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnnecessary alias 'option' for module 'std::option'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:3:29
+  [0m[34m│[0m
+[0m[34m3[0m [0m[34m│[0m     use std::option::{Self, [0m[33mOption[0m};
+  [0m[34m│[0m                             [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'Option' for module member 'std::option::Option'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:4:23
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::object::{[0m[33mSelf[0m, UID};
+  [0m[34m│[0m                       [0m[33m^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:4:29
+  [0m[34m│[0m
+[0m[34m4[0m [0m[34m│[0m     use sui::object::{Self, [0m[33mUID[0m};
+  [0m[34m│[0m                             [0m[33m^^^[0m [0m[33mUnnecessary alias 'UID' for module member 'sui::object::UID'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:5:27
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::tx_context::{[0m[33mSelf[0m, TxContext};
+  [0m[34m│[0m                           [0m[33m^^^^[0m [0m[33mUnnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:5:33
+  [0m[34m│[0m
+[0m[34m5[0m [0m[34m│[0m     use sui::tx_context::{Self, [0m[33mTxContext[0m};
+  [0m[34m│[0m                                 [0m[33m^^^^^^^^^[0m [0m[33mUnnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./sources/PoolFactory.move:6:14
+  [0m[34m│[0m
+[0m[34m6[0m [0m[34m│[0m     use sui::[0m[33mtransfer[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^^^[0m [0m[33mUnnecessary alias 'transfer' for module 'sui::transfer'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./sources/PoolFactory.move:10:14
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::[0m[33mLPPositionNFT[0m;
+   [0m[34m│[0m              [0m[33m^^^^^^^^^^^^^[0m [0m[33mUnused 'use' of alias 'LPPositionNFT'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./sources/PoolFactory.move:44:11
+   [0m[34m│[0m
+[0m[34m44[0m [0m[34m│[0m     const [0m[33mEPOOL_NOT_FOUND[0m: u64 = 4;
+   [0m[34m│[0m           [0m[33m^^^^^^^^^^^^^^^[0m [0m[33mThe constant 'EPOOL_NOT_FOUND' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+   [0m[34m┌─[0m ./sources/PoolFactory.move:68:12
+   [0m[34m│[0m
+[0m[34m68[0m [0m[34m│[0m     public [0m[33mentry[0m fun create_pool(
+   [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09004][0m[1m: unnecessary trailing semicolon[0m
+   [0m[34m┌─[0m ./sources/PoolFactory.move:88:35
+   [0m[34m│[0m
+[0m[34m88[0m [0m[34m│[0m                 abort EPOOL_EXISTS[0m[33m;[0m
+   [0m[34m│[0m                 [0m[34m------------------[0m[33m^[0m
+   [0m[34m│[0m                 [0m[34m│[0m                 [0m[33m│[0m
+   [0m[34m│[0m                 [0m[34m│[0m                 [0m[33mInvalid trailing ';'[0m
+   [0m[34m│[0m                 [0m[34m│[0m                 [0m[34mA trailing ';' in an expression block implicitly adds a '()' value after the semicolon. That '()' value will not be reachable[0m
+   [0m[34m│[0m                 [0m[34mAny code after this expression will not be reached[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_trailing_semi)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[Lint W99010][0m[1m: unnecessary `entry` on a `public` function[0m
+    [0m[34m┌─[0m ./sources/PoolFactory.move:170:12
+    [0m[34m│[0m
+[0m[34m170[0m [0m[34m│[0m     public [0m[33mentry[0m fun claim_protocol_fees(
+    [0m[34m│[0m            [0m[33m^^^^^[0m [0m[33m`entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.[0m
+    [0m[34m│[0m
+    [0m[34m=[0m `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+    [0m[34m=[0m This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./tests/test_integration.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_integration.move:8:22
+  [0m[34m│[0m
+[0m[34m8[0m [0m[34m│[0m     use sui::clock::{[0m[33mSelf[0m, Clock};
+  [0m[34m│[0m                      [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_integration.move:8:28
+  [0m[34m│[0m
+[0m[34m8[0m [0m[34m│[0m     use sui::clock::{Self, [0m[33mClock[0m};
+  [0m[34m│[0m                            [0m[33m^^^^^[0m [0m[33mUnused 'use' of alias 'Clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_integration.move:9:34
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use amm::PoolFactory::{Self, [0m[33mFactory[0m};
+  [0m[34m│[0m                                  [0m[33m^^^^^^^[0m [0m[33mUnused 'use' of alias 'Factory'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/test_integration.move:13:14
+   [0m[34m│[0m
+[0m[34m13[0m [0m[34m│[0m     use amm::[0m[33mAMM[0m;
+   [0m[34m│[0m              [0m[33m^^^[0m [0m[33mUnused 'use' of alias 'AMM'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/test_integration.move:19:11
+   [0m[34m│[0m
+[0m[34m19[0m [0m[34m│[0m     const [0m[33mTRADER2[0m: address = @0xC2;
+   [0m[34m│[0m           [0m[33m^^^^^^^[0m [0m[33mThe constant 'TRADER2' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/test_integration.move:45:21
+   [0m[34m│[0m
+[0m[34m45[0m [0m[34m│[0m             let mut [0m[33mfee_store[0m = ts::take_shared<FeeStore>(&scenario);
+   [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^^^^^^[0m [0m[33mThe variable 'fee_store' is never used mutably[0m
+   [0m[34m│[0m                 [0m[34m│[0m    
+   [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./tests/test_integration.move:71:17
+   [0m[34m│[0m
+[0m[34m71[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+   [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:100:25
+    [0m[34m│[0m
+[0m[34m100[0m [0m[34m│[0m             let (fee_x, [0m[33mfee_y[0m) = FeeDistributor::claim_lp_fees(
+    [0m[34m│[0m                         [0m[33m^^^^^[0m [0m[33mUnused local variable 'fee_y'. Consider removing or prefixing with an underscore: '_fee_y'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:118:21
+    [0m[34m│[0m
+[0m[34m118[0m [0m[34m│[0m             let mut [0m[33mnft_store[0m = ts::take_shared<NFTStore>(&scenario);
+    [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^^^^^^[0m [0m[33mThe variable 'nft_store' is never used mutably[0m
+    [0m[34m│[0m                 [0m[34m│[0m    
+    [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:142:21
+    [0m[34m│[0m
+[0m[34m142[0m [0m[34m│[0m             let mut [0m[33mpool[0m = LiquidityPool::new(@0x1, @0x2, 30, ctx);
+    [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^[0m [0m[33mThe variable 'pool' is never used mutably[0m
+    [0m[34m│[0m                 [0m[34m│[0m    
+    [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:190:17
+    [0m[34m│[0m
+[0m[34m190[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:214:18
+    [0m[34m│[0m
+[0m[34m214[0m [0m[34m│[0m             let ([0m[33mfee1[0m, _) = FeeDistributor::claim_lp_fees(
+    [0m[34m│[0m                  [0m[33m^^^^[0m [0m[33mUnused local variable 'fee1'. Consider removing or prefixing with an underscore: '_fee1'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:233:18
+    [0m[34m│[0m
+[0m[34m233[0m [0m[34m│[0m             let ([0m[33mfee2[0m, _) = FeeDistributor::claim_lp_fees(
+    [0m[34m│[0m                  [0m[33m^^^^[0m [0m[33mUnused local variable 'fee2'. Consider removing or prefixing with an underscore: '_fee2'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:304:17
+    [0m[34m│[0m
+[0m[34m304[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:306:17
+    [0m[34m│[0m
+[0m[34m306[0m [0m[34m│[0m             let [0m[33mtotal_lp[0m = LiquidityPool::get_total_lp(&pool);
+    [0m[34m│[0m                 [0m[33m^^^^^^^^[0m [0m[33mUnused local variable 'total_lp'. Consider removing or prefixing with an underscore: '_total_lp'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:338:21
+    [0m[34m│[0m
+[0m[34m338[0m [0m[34m│[0m             let mut [0m[33mpool[0m = LiquidityPool::new(@0x1, @0x2, 30, ctx);
+    [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^[0m [0m[33mThe variable 'pool' is never used mutably[0m
+    [0m[34m│[0m                 [0m[34m│[0m    
+    [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:410:21
+    [0m[34m│[0m
+[0m[34m410[0m [0m[34m│[0m             let mut [0m[33mpool[0m = LiquidityPool::new(@0x1, @0x2, 30, ctx);
+    [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^[0m [0m[33mThe variable 'pool' is never used mutably[0m
+    [0m[34m│[0m                 [0m[34m│[0m    
+    [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_integration.move:439:17
+    [0m[34m│[0m
+[0m[34m439[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./tests/test_fees.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:10:30
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::LPPositionNFT::{[0m[33mSelf[0m, LPPosition, NFTStore};
+   [0m[34m│[0m                              [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'LPPositionNFT'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:10:36
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::LPPositionNFT::{Self, [0m[33mLPPosition[0m, NFTStore};
+   [0m[34m│[0m                                    [0m[33m^^^^^^^^^^[0m [0m[33mUnused 'use' of alias 'LPPosition'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:10:48
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::LPPositionNFT::{Self, LPPosition, [0m[33mNFTStore[0m};
+   [0m[34m│[0m                                                [0m[33m^^^^^^^^[0m [0m[33mUnused 'use' of alias 'NFTStore'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:13:11
+   [0m[34m│[0m
+[0m[34m13[0m [0m[34m│[0m     const [0m[33mLP1[0m: address = @0xB1;
+   [0m[34m│[0m           [0m[33m^^^[0m [0m[33mThe constant 'LP1' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09011][0m[1m: unused constant[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:14:11
+   [0m[34m│[0m
+[0m[34m14[0m [0m[34m│[0m     const [0m[33mLP2[0m: address = @0xB2;
+   [0m[34m│[0m           [0m[33m^^^[0m [0m[33mThe constant 'LP2' is never used. Consider removing it.[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_const)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:33:17
+   [0m[34m│[0m
+[0m[34m33[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+   [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:51:24
+   [0m[34m│[0m
+[0m[34m51[0m [0m[34m│[0m             let (lp_x, [0m[33mlp_y[0m) = FeeDistributor::get_lp_fees(&fee_store, pool_id);
+   [0m[34m│[0m                        [0m[33m^^^^[0m [0m[33mUnused local variable 'lp_y'. Consider removing or prefixing with an underscore: '_lp_y'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+   [0m[34m┌─[0m ./tests/test_fees.move:70:17
+   [0m[34m│[0m
+[0m[34m70[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+   [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_fees.move:128:17
+    [0m[34m│[0m
+[0m[34m128[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_fees.move:165:17
+    [0m[34m│[0m
+[0m[34m165[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_fees.move:200:17
+    [0m[34m│[0m
+[0m[34m200[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_fees.move:245:17
+    [0m[34m│[0m
+[0m[34m245[0m [0m[34m│[0m             let [0m[33mctx[0m = ts::ctx(&mut scenario);
+    [0m[34m│[0m                 [0m[33m^^^[0m [0m[33mUnused local variable 'ctx'. Consider removing or prefixing with an underscore: '_ctx'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./tests/test_amm_math.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_amm_math.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'object'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_amm_math.move:8:36
+  [0m[34m│[0m
+[0m[34m8[0m [0m[34m│[0m     use amm::LiquidityPool::{Self, [0m[33mPool[0m};
+  [0m[34m│[0m                                    [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'Pool'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_amm_math.move:9:14
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use amm::[0m[33mutils[0m;
+  [0m[34m│[0m              [0m[33m^^^^^[0m [0m[33mUnused 'use' of alias 'utils'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_amm_math.move:106:23
+    [0m[34m│[0m
+[0m[34m106[0m [0m[34m│[0m             let (out, [0m[33mfee[0m, _) = LiquidityPool::swap_x_for_y(&mut pool, amount_in, 1u128);
+    [0m[34m│[0m                       [0m[33m^^^[0m [0m[33mUnused local variable 'fee'. Consider removing or prefixing with an underscore: '_fee'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./tests/test_lp_nft.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/test_lp_nft.move:10:31
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::FeeDistributor::{[0m[33mSelf[0m, FeeStore};
+   [0m[34m│[0m                               [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'FeeDistributor'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+   [0m[34m┌─[0m ./tests/test_lp_nft.move:10:37
+   [0m[34m│[0m
+[0m[34m10[0m [0m[34m│[0m     use amm::FeeDistributor::{Self, [0m[33mFeeStore[0m};
+   [0m[34m│[0m                                     [0m[33m^^^^^^^^[0m [0m[33mUnused 'use' of alias 'FeeStore'. Consider removing it[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:9:22
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use sui::clock::{[0m[33mSelf[0m, Clock};
+  [0m[34m│[0m                      [0m[33m^^^^[0m [0m[33mUnused 'use' of alias 'clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:9:28
+  [0m[34m│[0m
+[0m[34m9[0m [0m[34m│[0m     use sui::clock::{Self, [0m[33mClock[0m};
+  [0m[34m│[0m                            [0m[33m^^^^^[0m [0m[33mUnused 'use' of alias 'Clock'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:18:17
+   [0m[34m│[0m
+[0m[34m18[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+   [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+   [0m[34m│[0m             [0m[34m│[0m    
+   [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:29:24
+   [0m[34m│[0m
+[0m[34m29[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 1[0m)] // E_INSUFFICIENT_OUTPUT
+   [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^[0m
+   [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+   [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+   [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:31:17
+   [0m[34m│[0m
+[0m[34m31[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+   [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+   [0m[34m│[0m             [0m[34m│[0m    
+   [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:43:17
+   [0m[34m│[0m
+[0m[34m43[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+   [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+   [0m[34m│[0m             [0m[34m│[0m    
+   [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:54:24
+   [0m[34m│[0m
+[0m[34m54[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 2[0m)] // E_DEADLINE_EXCEEDED
+   [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^[0m
+   [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+   [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+   [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:56:17
+   [0m[34m│[0m
+[0m[34m56[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+   [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+   [0m[34m│[0m             [0m[34m│[0m    
+   [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:68:17
+   [0m[34m│[0m
+[0m[34m68[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+   [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+   [0m[34m│[0m             [0m[34m│[0m    
+   [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W10007][0m[1m: issue with attribute value[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:85:24
+   [0m[34m│[0m
+[0m[34m85[0m [0m[34m│[0m     #[expected_failure([0m[33mabort_code = 3[0m)] // E_INVALID_PRICE_LIMIT
+   [0m[34m│[0m                        [0m[33m^^^^^^^^^^^^^^[0m
+   [0m[34m│[0m                        [0m[33m│[0m            [0m[34m│[0m
+   [0m[34m│[0m                        [0m[33m│[0m            [0m[34mReplace value with a constant from expected module or add 'location=...'[0m
+   [0m[34m│[0m                        [0m[33mWARNING: passes for an abort from any module[0m
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:87:17
+   [0m[34m│[0m
+[0m[34m87[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+   [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+   [0m[34m│[0m             [0m[34m│[0m    
+   [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:106:17
+    [0m[34m│[0m
+[0m[34m106[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:130:17
+    [0m[34m│[0m
+[0m[34m130[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:151:17
+    [0m[34m│[0m
+[0m[34m151[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:177:17
+    [0m[34m│[0m
+[0m[34m177[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:203:17
+    [0m[34m│[0m
+[0m[34m203[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:228:17
+    [0m[34m│[0m
+[0m[34m228[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:248:17
+    [0m[34m│[0m
+[0m[34m248[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:285:17
+    [0m[34m│[0m
+[0m[34m285[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+    [0m[34m┌─[0m ./tests/Comprehensive_Slippage_Tests.move:296:17
+    [0m[34m│[0m
+[0m[34m296[0m [0m[34m│[0m         let mut [0m[33mscenario[0m = ts::begin(ADMIN);
+    [0m[34m│[0m             [0m[34m---[0m [0m[33m^^^^^^^^[0m [0m[33mThe variable 'scenario' is never used mutably[0m
+    [0m[34m│[0m             [0m[34m│[0m    
+    [0m[34m│[0m             [0m[34mConsider removing the 'mut' declaration here[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09012][0m[1m: unused 'mut' modifiers[0m
+   [0m[34m┌─[0m ./tests/simple_test.move:13:21
+   [0m[34m│[0m
+[0m[34m13[0m [0m[34m│[0m             let mut [0m[33mpool[0m = LiquidityPool::new(@0x1, @0x2, 30, ctx);
+   [0m[34m│[0m                 [0m[34m---[0m [0m[33m^^^^[0m [0m[33mThe variable 'pool' is never used mutably[0m
+   [0m[34m│[0m                 [0m[34m│[0m    
+   [0m[34m│[0m                 [0m[34mConsider removing the 'mut' declaration here[0m
+   [0m[34m│[0m
+   [0m[34m=[0m This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W02021][0m[1m: duplicate alias[0m
+  [0m[34m┌─[0m ./tests/test_stableswap.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnnecessary alias 'object' for module 'sui::object'. This alias is provided by default[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_stableswap.move:7:14
+  [0m[34m│[0m
+[0m[34m7[0m [0m[34m│[0m     use sui::[0m[33mobject[0m;
+  [0m[34m│[0m              [0m[33m^^^^^^[0m [0m[33mUnused 'use' of alias 'object'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09001][0m[1m: unused alias[0m
+  [0m[34m┌─[0m ./tests/test_stableswap.move:8:37
+  [0m[34m│[0m
+[0m[34m8[0m [0m[34m│[0m     use amm::StableSwapPool::{Self, [0m[33mStablePool[0m};
+  [0m[34m│[0m                                     [0m[33m^^^^^^^^^^[0m [0m[33mUnused 'use' of alias 'StablePool'. Consider removing it[0m
+  [0m[34m│[0m
+  [0m[34m=[0m This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+[0m[1m[38;5;11mwarning[W09002][0m[1m: unused variable[0m
+    [0m[34m┌─[0m ./tests/test_stableswap.move:144:18
+    [0m[34m│[0m
+[0m[34m144[0m [0m[34m│[0m             let ([0m[33mout2[0m, _, _) = StableSwapPool::swap_y_for_x(&mut pool, out1, 1u128);
+    [0m[34m│[0m                  [0m[33m^^^^[0m [0m[33mUnused local variable 'out2'. Consider removing or prefixing with an underscore: '_out2'[0m
+    [0m[34m│[0m
+    [0m[34m=[0m This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+

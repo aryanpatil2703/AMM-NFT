@@ -1,11 +1,11 @@
-module 0xA11CE::StableSwapPool {
+module amm::StableSwapPool {
     use sui::object::{Self, UID};
     use sui::tx_context::{Self, TxContext};
     use sui::transfer;
     use sui::event;
-    use 0xA11CE::utils;
-    use 0xA11CE::FeeDistributor;
-    use 0xA11CE::SlippageProtection;
+    use amm::utils;
+    use amm::FeeDistributor;
+    use amm::SlippageProtection;
     use sui::clock::{Self as clock, Clock};
 
     /// Two-asset stable swap pool: token_x/token_y
@@ -163,6 +163,7 @@ module 0xA11CE::StableSwapPool {
 
         let x_new = pool.reserve_x + input_with_fee;
 
+        // Calculate new Y after swap
         let y_new = get_y_given_d(
             x_new,
             pool.reserve_y,
@@ -170,7 +171,12 @@ module 0xA11CE::StableSwapPool {
             pool.amp
         );
 
-        let dy = pool.reserve_y - y_new;
+        // Compute output: if y_new increased (numerical issue), treat as zero output
+        let dy = if (y_new < pool.reserve_y) { 
+            pool.reserve_y - y_new 
+        } else { 
+            0u128 
+        };
         assert!(dy >= min_out, E_INSUFFICIENT_OUTPUT);
 
         // full amount_in goes into reserve_x
@@ -212,6 +218,7 @@ module 0xA11CE::StableSwapPool {
             pool.amp
         );
 
+        assert!(x_new <= pool.reserve_x, E_INSUFFICIENT_OUTPUT);
         let dx = pool.reserve_x - x_new;
         assert!(dx >= min_out, E_INSUFFICIENT_OUTPUT);
 
@@ -449,6 +456,22 @@ module 0xA11CE::StableSwapPool {
 
     public fun get_creator(pool: &StablePool): address {
         pool.creator
+    }
+
+    public fun get_reserves(pool: &StablePool): (u128, u128) {
+        (pool.reserve_x, pool.reserve_y)
+    }
+
+    public fun get_total_lp(pool: &StablePool): u128 {
+        pool.total_lp
+    }
+
+    public fun get_amp(pool: &StablePool): u128 {
+        pool.amp
+    }
+
+    public fun get_d(pool: &StablePool): u128 {
+        get_d_two(pool.reserve_x, pool.reserve_y, pool.amp)
     }
 
     public fun transfer_pool(pool: StablePool, recipient: address) {

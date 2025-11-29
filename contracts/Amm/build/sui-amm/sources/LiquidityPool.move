@@ -1,13 +1,13 @@
-module 0xA11CE::LiquidityPool {
+module amm::LiquidityPool {
     use std::vector;
     use sui::object::{Self, UID};
     use sui::tx_context::{Self, TxContext};
     use sui::transfer;
     use sui::event;
     use sui::clock::{Self as clock, Clock};
-    use 0xA11CE::utils;
-    use 0xA11CE::SlippageProtection;
-    use 0xA11CE::FeeDistributor;
+    use amm::utils;
+    use amm::SlippageProtection;
+    use amm::FeeDistributor;
 
     // Pool resource
     public struct Pool has key, store {
