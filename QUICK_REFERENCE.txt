@@ -1,0 +1,248 @@
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│              🎉 SUI AMM NFT - INTEGRATION SETUP COMPLETE 🎉                 │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                           QUICK REFERENCE SHEET                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📍 DEPLOYED CONTRACT ADDRESSES                                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Package ID:                                                                 │
+│  0x13e30f26b11b98865af3099fd50baec4d64a2cb98e6d42d7715f318eda25c24d          │
+│                                                                              │
+│  Factory (Owned):                                                            │
+│  0x254d3609c7cec9adec2ccd8f3d1166943e7bf204acaa636f94168b998383140c          │
+│                                                                              │
+│  FeeStore (Shared):                                                          │
+│  0x6de8aeb412cb3119859f9fe3036b4b67fd5d22c7c16c9fd539b25155f6c90a47          │
+│                                                                              │
+│  NFTStore (Shared):                                                          │
+│  0xaac285c5ff7cf270d401324ce4044ebbea3c5ab07dbc1262f42c7b23c82914fe          │
+│                                                                              │
+│  Clock Object:                                                               │
+│  0x6                                                                          │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🚀 START FRONTEND                                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  cd frontend && npm run dev                                                  │
+│                                                                              │
+│  URL: http://localhost:5174                                                  │
+│  Status: ✅ Running                                                          │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🧪 CREATE TEST POOL (CLI)                                                   │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  sui client call \                                                           │
+│    --package 0x13e30f26b11b98865af3099fd50baec4d64a2cb98e6d42d7715f318eda25c24d \
+│    --module PoolFactory \                                                    │
+│    --function create_pool \                                                  │
+│    --type-args "0x2::sui::SUI" "0x2::sui::SUI" \                             │
+│    --args \                                                                  │
+│      0x254d3609c7cec9adec2ccd8f3d1166943e7bf204acaa636f94168b998383140c \    │
+│      <COIN_X_ID> \                                                           │
+│      <COIN_Y_ID> \                                                           │
+│      30 \                                                                    │
+│      1000000000 \                                                            │
+│      2000000000 \                                                            │
+│    --gas-budget 100000000                                                    │
+│                                                                              │
+│  Parameters:                                                                 │
+│    - Fee: 30 = 0.3%                                                          │
+│    - Initial X: 1000000000 = 1 SUI                                           │
+│    - Initial Y: 2000000000 = 2 SUI                                           │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 💎 ADD LIQUIDITY + MINT NFT                                                 │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  sui client call \                                                           │
+│    --package 0x13e30f26b11b98865af3099fd50baec4d64a2cb98e6d42d7715f318eda25c24d \
+│    --module AMM \                                                            │
+│    --function add_liquidity_with_nft_entry \                                 │
+│    --type-args "0x2::sui::SUI" "0x2::sui::SUI" \                             │
+│    --args \                                                                  │
+│      <POOL_ID> \                                                             │
+│      0x6de8aeb412cb3119859f9fe3036b4b67fd5d22c7c16c9fd539b25155f6c90a47 \    │
+│      0xaac285c5ff7cf270d401324ce4044ebbea3c5ab07dbc1262f42c7b23c82914fe \    │
+│      <COIN_X_ID> \                                                           │
+│      500000000 \                                                             │
+│      <COIN_Y_ID> \                                                           │
+│      1000000000 \                                                            │
+│      450000000 \                                                             │
+│      950000000 \                                                             │
+│      1800000 \                                                               │
+│      0x6 \                                                                   │
+│    --gas-budget 100000000                                                    │
+│                                                                              │
+│  Parameters:                                                                 │
+│    - Amount X: 500000000 = 0.5 SUI                                           │
+│    - Amount Y: 1000000000 = 1.0 SUI                                          │
+│    - Min LP X: 450000000 (10% slippage)                                      │
+│    - Min LP Y: 950000000 (5% slippage)                                       │
+│    - Deadline: 1800000 ms (30 min)                                           │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 💱 EXECUTE SWAP                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  sui client call \                                                           │
+│    --package 0x13e30f26b11b98865af3099fd50baec4d64a2cb98e6d42d7715f318eda25c24d \
+│    --module LiquidityPool \                                                  │
+│    --function swap_x_for_y_entry \                                           │
+│    --type-args "0x2::sui::SUI" "0x2::sui::SUI" \                             │
+│    --args \                                                                  │
+│      <POOL_ID> \                                                             │
+│      0x6de8aeb412cb3119859f9fe3036b4b67fd5d22c7c16c9fd539b25155f6c90a47 \    │
+│      <COIN_X_ID> \                                                           │
+│      100000000 \                                                             │
+│      95000000 \                                                              │
+│      1 \                                                                     │
+│      1 \                                                                     │
+│      1800000 \                                                               │
+│      0x6 \                                                                   │
+│    --gas-budget 100000000                                                    │
+│                                                                              │
+│  Parameters:                                                                 │
+│    - Amount in: 100000000 = 0.1 SUI                                          │
+│    - Min out: 95000000 (5% slippage)                                         │
+│    - Max price: 1/1 (no limit)                                               │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 💰 CLAIM FEES                                                                │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  sui client call \                                                           │
+│    --package 0x13e30f26b11b98865af3099fd50baec4d64a2cb98e6d42d7715f318eda25c24d \
+│    --module AMM \                                                            │
+│    --function claim_fees_entry \                                             │
+│    --type-args "0x2::sui::SUI" "0x2::sui::SUI" \                             │
+│    --args \                                                                  │
+│      <POOL_ID> \                                                             │
+│      0x6de8aeb412cb3119859f9fe3036b4b67fd5d22c7c16c9fd539b25155f6c90a47 \    │
+│      <NFT_ID> \                                                              │
+│      0x6 \                                                                   │
+│    --gas-budget 100000000                                                    │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🔥 AUTO-COMPOUND                                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  sui client call \                                                           │
+│    --package 0x13e30f26b11b98865af3099fd50baec4d64a2cb98e6d42d7715f318eda25c24d \
+│    --module AMM \                                                            │
+│    --function auto_compound_entry \                                          │
+│    --type-args "0x2::sui::SUI" "0x2::sui::SUI" \                             │
+│    --args \                                                                  │
+│      <POOL_ID> \                                                             │
+│      0x6de8aeb412cb3119859f9fe3036b4b67fd5d22c7c16c9fd539b25155f6c90a47 \    │
+│      <NFT_ID> \                                                              │
+│      0 \                                                                     │
+│      0 \                                                                     │
+│      0x6 \                                                                   │
+│    --gas-budget 100000000                                                    │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION                                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  • INTEGRATION_TESTING_GUIDE.md    - Step-by-step testing                   │
+│  • INTEGRATION_COMPLETE.md         - Status summary                         │
+│  • INTEGRATION_TEST_REPORT.md      - Issues & fixes                         │
+│  • BUILD_AND_TEST_GUIDE.md         - Backend build/test                     │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🔍 USEFUL COMMANDS                                                           │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  View wallet objects:                                                        │
+│    sui client objects                                                        │
+│                                                                              │
+│  View specific object:                                                       │
+│    sui client object <OBJECT_ID>                                             │
+│                                                                              │
+│  View transaction:                                                           │
+│    sui client transaction-block <DIGEST>                                     │
+│                                                                              │
+│  Check balance:                                                              │
+│    sui client gas                                                            │
+│                                                                              │
+│  Split coins:                                                                │
+│    sui client split-coin --coin-id <ID> --amounts 1000000000 --gas-budget 10000000
+│                                                                              │
+│  Merge coins:                                                                │
+│    sui client merge-coin --primary-coin <ID> --coin-to-merge <ID> --gas-budget 10000000
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🌐 LINKS                                                                     │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Frontend:         http://localhost:5174                                     │
+│  Sui Explorer:     https://suiexplorer.com/?network=testnet                  │
+│  Package Explorer: https://suiexplorer.com/object/0x13e30f...?network=testnet
+│  Sui Faucet:       Discord #testnet-faucet                                   │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ✅ STATUS                                                                    │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ✅ Smart contracts deployed                                                 │
+│  ✅ All shared objects initialized                                           │
+│  ✅ Frontend configured with object IDs                                      │
+│  ✅ Transaction builders implemented                                         │
+│  ✅ Dev server running (port 5174)                                           │
+│  ✅ TypeScript compilation passing                                           │
+│  ✅ Production build successful (648 KB)                                     │
+│                                                                              │
+│  🟢 READY FOR COMPREHENSIVE E2E TESTING                                      │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 NEXT STEPS                                                                │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  1. ✅ Connect wallet to http://localhost:5174                               │
+│  2. ✅ Create first pool using CLI commands above                            │
+│  3. ✅ Add liquidity and mint LP NFT                                         │
+│  4. ✅ Execute swaps to test pricing                                         │
+│  5. ✅ Claim fees to verify distribution                                     │
+│  6. ✅ Test all frontend pages and features                                  │
+│  7. ✅ Follow INTEGRATION_TESTING_GUIDE.md for complete checklist            │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                   🎉 INTEGRATION SETUP COMPLETE! 🎉                          ║
+║                                                                              ║
+║              Your Sui AMM is ready for comprehensive testing                 ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝

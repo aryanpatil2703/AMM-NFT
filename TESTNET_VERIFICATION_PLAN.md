@@ -9,6 +9,7 @@
 ## Test Categories
 
 ### 1. Core Smart Contracts (PRD 2.1)
+
 - [ ] PoolFactory - Pool creation & registry
 - [ ] LiquidityPool - CPMM logic
 - [ ] LPPositionNFT - NFT-based ownership
@@ -17,6 +18,7 @@
 - [ ] SlippageProtection - Safe execution
 
 ### 2. User Stories (PRD 3.1)
+
 - [ ] Trader: Swap with slippage protection
 - [ ] LP: Add liquidity, receive NFT
 - [ ] LP: Track fees & position value
@@ -24,6 +26,7 @@
 - [ ] LP: Transfer NFT positions
 
 ### 3. Core Workflows (PRD 3.2)
+
 - [ ] 3.2.1: Pool Creation
 - [ ] 3.2.2: Add Liquidity
 - [ ] 3.2.3: Swap Execution
@@ -31,13 +34,15 @@
 - [ ] 3.2.5: Remove Liquidity
 
 ### 4. Mathematical Correctness (25% weight)
-- [ ] CPMM: x * y = k invariant
+
+- [ ] CPMM: x \* y = k invariant
 - [ ] Fee calculations (0.05%, 0.3%, 1%)
 - [ ] Price impact accuracy
 - [ ] StableSwap curve with amplification
 - [ ] No-arbitrage safety
 
 ### 5. LP NFT Innovation (25% weight)
+
 - [ ] NFT minting on deposit
 - [ ] Dynamic metadata updates
 - [ ] Position value tracking
@@ -46,17 +51,20 @@
 - [ ] NFT transferability
 
 ### 6. Slippage Management (20% weight)
+
 - [ ] Real-time slippage calculation
 - [ ] minOutput enforcement
 - [ ] Deadline checks
 - [ ] Limit price validation
 
 ### 7. Capital Efficiency (15% weight)
+
 - [ ] Gas optimization
 - [ ] Liquidity utilization
 - [ ] Multiple fee tiers
 
 ### 8. Code Quality (15% weight)
+
 - [ ] Test coverage (114/114 tests)
 - [ ] Modular architecture
 - [ ] Safety patterns
@@ -67,6 +75,7 @@
 ## Detailed Test Scenarios
 
 ### Scenario 1: Complete Pool Lifecycle
+
 1. Create pool with test tokens
 2. Add initial liquidity
 3. Verify NFT minting
@@ -77,6 +86,7 @@
 8. Verify NFT burn
 
 ### Scenario 2: Multi-LP Competition
+
 1. Multiple LPs add liquidity
 2. Verify proportional shares
 3. Execute swaps
@@ -85,18 +95,21 @@
 6. Verify remaining positions
 
 ### Scenario 3: Slippage Edge Cases
+
 1. Large swap (high price impact)
 2. Swap with strict slippage (should revert)
 3. Swap with generous slippage (should pass)
 4. Deadline expiry test
 
 ### Scenario 4: StableSwap Testing
+
 1. Create stable pair pool
 2. Test low-slippage swaps
 3. Verify amplification coefficient
 4. Compare vs CPMM efficiency
 
 ### Scenario 5: NFT Features
+
 1. Mint LP position NFT
 2. Verify dynamic metadata
 3. Transfer NFT
@@ -152,33 +165,36 @@ sui client call --package $PKG --module AMM --function claim_fees_for_position \
 ## Results Documentation
 
 ### Test Results
-- **Pool Creation:** 
-- **Liquidity Addition:** 
-- **Swaps:** 
-- **Fee Distribution:** 
-- **NFT Features:** 
-- **Slippage Protection:** 
+
+- **Pool Creation:**
+- **Liquidity Addition:**
+- **Swaps:**
+- **Fee Distribution:**
+- **NFT Features:**
+- **Slippage Protection:**
 
 ### Gas Costs
-- **Create Pool:** 
-- **Add Liquidity:** 
-- **Swap:** 
-- **Claim Fees:** 
+
+- **Create Pool:**
+- **Add Liquidity:**
+- **Swap:**
+- **Claim Fees:**
 
 ### PRD Compliance Matrix
-| Requirement | Status | Evidence |
-|------------|--------|----------|
-| PoolFactory | ✅ | Module deployed |
-| LiquidityPool | ✅ | Module deployed |
-| StableSwapPool | ✅ | Module deployed |
-| LPPositionNFT | ✅ | Module deployed |
-| FeeDistributor | ✅ | Module deployed |
-| SlippageProtection | ✅ | Module deployed |
-| AMM Math | ✅ | Unit tests pass |
-| NFT Innovation | ✅ | Dynamic metadata impl |
-| Slippage Mgmt | ✅ | Protection functions |
-| Capital Efficiency | ✅ | Multiple fee tiers |
-| Code Quality | ✅ | 114/114 tests |
+
+| Requirement        | Status | Evidence              |
+| ------------------ | ------ | --------------------- |
+| PoolFactory        | ✅     | Module deployed       |
+| LiquidityPool      | ✅     | Module deployed       |
+| StableSwapPool     | ✅     | Module deployed       |
+| LPPositionNFT      | ✅     | Module deployed       |
+| FeeDistributor     | ✅     | Module deployed       |
+| SlippageProtection | ✅     | Module deployed       |
+| AMM Math           | ✅     | Unit tests pass       |
+| NFT Innovation     | ✅     | Dynamic metadata impl |
+| Slippage Mgmt      | ✅     | Protection functions  |
+| Capital Efficiency | ✅     | Multiple fee tiers    |
+| Code Quality       | ✅     | 114/114 tests         |
 
 ---
 

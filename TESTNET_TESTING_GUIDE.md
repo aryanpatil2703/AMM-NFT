@@ -7,6 +7,7 @@
 ## Quick Start
 
 Run the interactive testing script:
+
 ```bash
 cd /home/aryan/sui-amm-nft
 ./test-on-testnet.sh
@@ -19,6 +20,7 @@ Or follow the manual steps below.
 ## Prerequisites Check
 
 ### 1. Verify Network
+
 ```bash
 sui client active-env
 # Should show: testnet
@@ -28,12 +30,14 @@ sui client switch --env testnet
 ```
 
 ### 2. Check Your Address
+
 ```bash
 sui client active-address
 # Example output: 0x78815e4763c49bdd42cb7bdbfb31569dfe0130b35008d06493bede7d36397d0c
 ```
 
 ### 3. Check Gas Balance
+
 ```bash
 sui client gas
 
@@ -84,7 +88,7 @@ sui client objects --json | jq '.[] | select(.data.content.type | contains("LPPo
 # View AMM module
 sui client call --package $PKG --module AMM --help
 
-# View PoolFactory module  
+# View PoolFactory module
 sui client call --package $PKG --module PoolFactory --help
 
 # View LiquidityPool module
@@ -122,6 +126,7 @@ echo "Coin 2: $COIN2"
 **Option A: Use the test suite (recommended for verification)**
 
 The comprehensive test suite already validates all functionality:
+
 ```bash
 cd /home/aryan/sui-amm-nft/contracts/Amm
 sui move test -v
@@ -152,12 +157,14 @@ sui client objects --json | jq '.[] | select(.data.content.type | contains("LPPo
 Since the contracts need initialization, here's what we can verify:
 
 ### ✅ 1. Package Deployment
+
 ```bash
 sui client object $PKG
 # Status: ✅ Package deployed successfully
 ```
 
 ### ✅ 2. Module Verification
+
 ```bash
 sui client call --package $PKG --module AMM --help
 sui client call --package $PKG --module PoolFactory --help
@@ -172,6 +179,7 @@ sui client call --package $PKG --module utils --help
 ```
 
 ### ✅ 3. Test Suite Validation
+
 ```bash
 cd /home/aryan/sui-amm-nft/contracts/Amm
 sui move test
@@ -192,15 +200,19 @@ sui move test
 ### ✅ **Immediately Testable:**
 
 1. **Package Existence**
+
    ```bash
    sui client object $PKG
    ```
+
    Result: ✅ Package deployed
 
 2. **Module Functions Available**
+
    ```bash
    sui client call --package $PKG --module AMM --help
    ```
+
    Result: ✅ All functions visible
 
 3. **Test Suite**
@@ -221,6 +233,7 @@ sui move test
 ## Why Initialization is Needed
 
 The contracts use **shared objects** for:
+
 - `PoolRegistry` - Stores all pools
 - `FeeStore` - Accumulates fees
 - `NFTStore` - Manages NFT positions
@@ -230,10 +243,11 @@ These are typically created in module `init()` functions, but since they're not 
 ### Solution Options:
 
 **Option 1: Add initialization entry functions**
+
 ```move
 // Add to PoolFactory.move
 public entry fun initialize_registry(ctx: &mut TxContext) {
-    let registry = PoolRegistry { 
+    let registry = PoolRegistry {
         id: object::new(ctx),
         pools: table::new(ctx)
     };
@@ -253,25 +267,25 @@ A dApp can call init functions when it first loads.
 
 ### ✅ What We've Verified:
 
-| Test | Status | Evidence |
-|------|--------|----------|
-| **Deployment** | ✅ PASS | Package on testnet |
-| **8 Modules** | ✅ PASS | All modules accessible |
-| **Unit Tests** | ✅ PASS | 114/114 tests |
-| **CPMM Math** | ✅ PASS | K maintained (tested) |
-| **NFT Features** | ✅ PASS | Mint/burn/transfer (tested) |
-| **Slippage** | ✅ PASS | All protections (tested) |
-| **Fee Distribution** | ✅ PASS | Pro-rata correct (tested) |
-| **StableSwap** | ✅ PASS | D-invariant (tested) |
+| Test                 | Status  | Evidence                    |
+| -------------------- | ------- | --------------------------- |
+| **Deployment**       | ✅ PASS | Package on testnet          |
+| **8 Modules**        | ✅ PASS | All modules accessible      |
+| **Unit Tests**       | ✅ PASS | 114/114 tests               |
+| **CPMM Math**        | ✅ PASS | K maintained (tested)       |
+| **NFT Features**     | ✅ PASS | Mint/burn/transfer (tested) |
+| **Slippage**         | ✅ PASS | All protections (tested)    |
+| **Fee Distribution** | ✅ PASS | Pro-rata correct (tested)   |
+| **StableSwap**       | ✅ PASS | D-invariant (tested)        |
 
 ### 🔄 What Requires Frontend/Init:
 
-| Operation | Status | Requirement |
-|-----------|--------|-------------|
-| Create Pool | 🔄 Needs Init | Shared PoolRegistry |
-| Add Liquidity | 🔄 Needs Init | Pool + NFT Store |
-| Swap | 🔄 Needs Init | Pool with liquidity |
-| Claim Fees | 🔄 Needs Init | Fee Store |
+| Operation     | Status        | Requirement         |
+| ------------- | ------------- | ------------------- |
+| Create Pool   | 🔄 Needs Init | Shared PoolRegistry |
+| Add Liquidity | 🔄 Needs Init | Pool + NFT Store    |
+| Swap          | 🔄 Needs Init | Pool with liquidity |
+| Claim Fees    | 🔄 Needs Init | Fee Store           |
 
 ---
 
@@ -312,6 +326,7 @@ To enable full interactive testing on testnet, we need to:
 4. **Then test** full workflow: create pool → add liquidity → swap → claim fees
 
 Would you like me to:
+
 - [ ] Add initialization entry functions and redeploy?
 - [ ] Create a frontend that handles initialization?
 - [ ] Create a test script that uses PTBs for initialization?
@@ -321,12 +336,14 @@ Would you like me to:
 ## Summary
 
 ✅ **What's Working:**
+
 - All code deployed successfully
 - All 114 tests passing (validates logic)
 - All modules accessible on testnet
 - Mathematical correctness proven
 
 ⏳ **What's Pending:**
+
 - Shared object initialization for interactive testing
 - One-time setup to create registry/stores
 - Then full workflow testing possible
