@@ -1,32 +1,42 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentAccount, useSignAndExecuteTransaction } from '@mysten/dapp-kit';
 import { Transaction } from '@mysten/sui/transactions';
-import { bcs } from '@mysten/sui/bcs';
-import { SUI_CONFIG, MODULES, SLIPPAGE_OPTIONS } from '../config/constants';
+import { ArrowsRightLeftIcon } from '@heroicons/react/24/outline';
+import { SUI_CONFIG, SLIPPAGE_OPTIONS } from '../config/constants';
 import {
-  calculateExpectedOutput,
-  calculatePriceImpact,
   calculateDeadline,
   parseSuiAmount,
-  getFullFunctionName,
+  getAmmQuote,
+  formatSuiAmount,
+  selectCoinsWithBalance,
+  normalizeSuiType,
 } from '../lib/sui';
+import { LiquidityPool } from '../lib/contracts/LiquidityPool';
 import { fetchSwapEvents, formatTimestamp } from '../lib/sui';
 import { validateTokenAmount, validateSlippage, validateDeadline } from '../lib/validation';
 import { SuiClient } from '@mysten/sui.js/client';
 import { findPoolsForPair, selectBestPool } from '../lib/poolDiscovery';
 import { useTokens } from '../hooks/useTokens';
+import { useBalance } from '../hooks/useBalance';
+import { useToasts } from '../hooks/useToasts';
+import { TokenIcon } from '../components/TokenIcon';
+import { TokenSymbol } from '../components/TokenSymbol';
+import { parseTransactionError } from '../lib/errorHandling';
 
 interface TokenOption {
   address: string;
   symbol: string;
   name: string;
   decimals: number;
+  logoUrl?: string;
 }
 
 export function Swap() {
   const account = useCurrentAccount();
   const { mutate: signAndExecute } = useSignAndExecuteTransaction();
+  const { addToast, ToastContainer } = useToasts();
+  const queryClient = useQueryClient();
 
   // Discover tokens from on-chain pools
   const { tokens, isLoading: tokensLoading } = useTokens();
@@ -36,24 +46,36 @@ export function Swap() {
   const [amountIn, setAmountIn] = useState('');
   const [slippage, setSlippage] = useState(0.005); // 0.5%
   const [customSlippage, setCustomSlippage] = useState('');
-    const [error, setError] = useState<string>('');
-    const [success, setSuccess] = useState<string>('');
-    // Restore slippage from localStorage
-    useEffect(() => {
-      const saved = localStorage.getItem('slippageTolerance');
-      if (saved) {
-        const v = Number(saved);
-        if (!isNaN(v)) setSlippage(v);
+  const [isCustomSlippage, setIsCustomSlippage] = useState(false);
+  const [inlineError, setInlineError] = useState<string>('');
+  // Restore slippage from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('slippageTolerance');
+    if (saved) {
+      const v = Number(saved);
+      if (!isNaN(v)) setSlippage(v);
+      if (!isNaN(v)) {
+        const matchesPreset = SLIPPAGE_OPTIONS.some((option) => option.value === v);
+        setIsCustomSlippage(!matchesPreset);
+        if (!matchesPreset) {
+          setCustomSlippage((v * 100).toString());
+        }
       }
-    }, []);
+    }
+  }, []);
 
-    useEffect(() => {
-      localStorage.setItem('slippageTolerance', String(slippage));
-    }, [slippage]);
+  useEffect(() => {
+    localStorage.setItem('slippageTolerance', String(slippage));
+  }, [slippage]);
   const [deadline, setDeadline] = useState('20'); // minutes
   const [loading, setLoading] = useState(false);
-  // Optional: user balance can be fetched and validated
-  // const [userBalance, setUserBalance] = useState<string>('');
+
+  // On-chain wallet balance for from-token
+  const { rawBalance: rawFromBalance } = useBalance(tokenFrom?.address);
+  const formattedFromBalance = useMemo(() => {
+    if (!tokenFrom) return 0;
+    return rawFromBalance / Math.pow(10, tokenFrom.decimals);
+  }, [rawFromBalance, tokenFrom]);
 
   // Initialize default tokens once loaded
   useEffect(() => {
@@ -90,9 +112,25 @@ export function Swap() {
   const reserveY = bestPool ? parseInt(bestPool.reserveY || '0') : 0;
 
   const amountInNum = parseFloat(amountIn) || 0;
-  const expectedOut = reserveX > 0 && reserveY > 0 ? calculateExpectedOutput(amountInNum, reserveX, reserveY, 30) : 0;
-  const priceImpact = reserveX > 0 && reserveY > 0 ? calculatePriceImpact(amountInNum, reserveX, reserveY) : 0;
-  const minOut = expectedOut * (1 - slippage);
+
+  const ammQuote =
+    reserveX > 0 && reserveY > 0 && amountInNum > 0
+      ? getAmmQuote(
+          BigInt(Math.floor(amountInNum * Math.pow(10, tokenFrom?.decimals ?? 9))),
+          BigInt(bestPool?.reserveX || '0'),
+          BigInt(bestPool?.reserveY || '0'),
+          BigInt(30)
+        )
+      : undefined;
+
+  const expectedOutRaw = ammQuote?.expectedOut ?? BigInt(0);
+  const idealOutRaw = ammQuote?.idealOut ?? BigInt(0);
+  const priceImpact = ammQuote ? Number(ammQuote.priceImpactBps) / 100 : 0;
+
+  const minOutRaw = ammQuote
+    ? (expectedOutRaw * BigInt(Math.floor((1 - slippage) * 10_000))) / BigInt(10_000)
+    : BigInt(0);
+
   const price = reserveX > 0 ? reserveY / reserveX : 0;
 
   const { data: events, isLoading: eventsLoading } = useQuery({
@@ -101,100 +139,170 @@ export function Swap() {
     enabled: !!poolId,
   });
 
+  const handleFlipTokens = () => {
+    if (!tokenFrom || !tokenTo) return;
+    setTokenFrom(tokenTo);
+    setTokenTo(tokenFrom);
+  };
+
+  const handleSelectMax = () => {
+    if (!tokenFrom || formattedFromBalance <= 0) return;
+    const precision = Math.min(tokenFrom.decimals, 6);
+    setAmountIn(formattedFromBalance.toFixed(precision));
+  };
+
+  const isSwapDisabled =
+    loading ||
+    !account ||
+    !tokenFrom ||
+    !tokenTo ||
+    amountInNum <= 0 ||
+    !poolId ||
+    reserveX === 0 ||
+    reserveY === 0;
+
+  const buttonLabel = !account
+    ? 'Connect Wallet'
+    : !tokenFrom || !tokenTo
+    ? 'Select Tokens'
+    : !poolId
+    ? 'No Pool Available'
+    : reserveX === 0 || reserveY === 0
+    ? 'No Liquidity'
+    : amountInNum <= 0
+    ? 'Enter Amount'
+    : 'Swap';
+
   const handleSwap = async () => {
-      setError('');
-      setSuccess('');
-    
+    setInlineError('');
+
     if (!account) {
-        setError('Please connect your wallet');
+      setInlineError('Please connect your wallet');
       return;
     }
 
     if (!tokenFrom || !tokenTo) {
-      setError('Please select tokens to swap');
+      setInlineError('Please select tokens to swap');
       return;
     }
 
-      // Validate amount
-      const amountValidation = validateTokenAmount(amountIn, tokenFrom.decimals);
-      if (!amountValidation.valid) {
-        setError(amountValidation.error || 'Invalid amount');
-        return;
-      }
+    const amountValidation = validateTokenAmount(amountIn, tokenFrom.decimals);
+    if (!amountValidation.valid) {
+      setInlineError(amountValidation.error || 'Invalid amount');
+      return;
+    }
 
-      // Validate slippage
-      const slippageValidation = validateSlippage(slippage * 100);
-      if (!slippageValidation.valid) {
-        setError(slippageValidation.error || 'Invalid slippage');
-        return;
-      }
+    if (formattedFromBalance > 0 && amountInNum > formattedFromBalance) {
+      setInlineError('Insufficient balance for this swap amount');
+      return;
+    }
 
-      // Validate deadline
-      const deadlineValidation = validateDeadline(parseInt(deadline));
-      if (!deadlineValidation.valid) {
-        setError(deadlineValidation.error || 'Invalid deadline');
-        return;
-      }
+    const slippageValidation = validateSlippage(slippage * 100);
+    if (!slippageValidation.valid) {
+      setInlineError(slippageValidation.error || 'Invalid slippage');
+      return;
+    }
 
-      // Check pool exists and has liquidity
-      if (!poolId) {
-        setError('No pool available. Please select a different token pair or create a pool.');
-        return;
-      }
+    const deadlineValidation = validateDeadline(parseInt(deadline));
+    if (!deadlineValidation.valid) {
+      setInlineError(deadlineValidation.error || 'Invalid deadline');
+      return;
+    }
 
-      if (reserveX === 0 || reserveY === 0) {
-        setError('Pool has no liquidity. Cannot execute swap.');
+    if (!poolId) {
+      setInlineError('No pool available. Please select another pair or create a pool.');
+      return;
+    }
+
+    if (reserveX === 0 || reserveY === 0) {
+      setInlineError('Pool has no liquidity. Cannot execute swap.');
       return;
     }
 
     try {
       setLoading(true);
 
-      const tx = new Transaction();
-      
-      // Calculate parameters
+      let tx: Transaction;
       const amountInRaw = parseSuiAmount(amountIn, tokenFrom.decimals);
-      const minOutRaw = Math.floor(minOut * Math.pow(10, tokenTo.decimals)).toString();
       const deadlineMs = calculateDeadline(parseInt(deadline));
+
+      // Select coins for input
+      const coinInIds = await selectCoinsWithBalance(
+        suiClient,
+        account.address,
+        tokenFrom.address,
+        BigInt(amountInRaw)
+      );
+
+      // Normalize types for comparison
+      const normTokenFrom = normalizeSuiType(tokenFrom.address);
+      const normPoolX = normalizeSuiType(bestPool?.tokenX || '');
       
-      // Build transaction matching contract signature:
-      // swap_x_for_y_entry(pool, fee_store, amount_in, min_out, max_price_numer, max_price_denom, deadline_ms, clock, ctx)
-      
-      // NOTE: You need a pool object ID. For demo, use VITE_DEMO_POOL_1 from .env
-      
-      tx.moveCall({
-        target: getFullFunctionName(MODULES.LIQUIDITY_POOL, 'swap_x_for_y_entry') as `${string}::${string}::${string}`,
-        arguments: [
-          tx.object(poolId), // pool: &mut Pool
-          tx.object(SUI_CONFIG.feeStoreId || ''), // fee_store: &mut FeeStore
-          tx.pure(bcs.U128.serialize(amountInRaw)), // amount_in: u128
-          tx.pure(bcs.U128.serialize(minOutRaw)), // min_out: u128
-          tx.pure(bcs.U128.serialize(Math.floor(price * 10000).toString())), // max_price_numer: u128
-          tx.pure(bcs.U128.serialize('10000')), // max_price_denom: u128
-          tx.pure(bcs.U64.serialize(deadlineMs.toString())), // deadline_ms: u64
-          tx.object(SUI_CONFIG.clockId), // clock: &Clock
-        ],
-      });
+      const MAX_PRICE_DENOM = 1_000_000_000_000n; // 10^12
+      const amtIn = BigInt(amountInRaw);
+      const minOut = BigInt(minOutRaw);
+
+      // Calculate maxPriceNumer based on the worst acceptable execution price
+      // maxPrice = amountIn / minOut
+      // maxPriceNumer = (amountIn * MAX_PRICE_DENOM) / minOut
+      // We ceil the result to be safe
+      let maxPriceNumer = 0n;
+      if (minOut > 0n) {
+        maxPriceNumer = (amtIn * MAX_PRICE_DENOM + minOut - 1n) / minOut;
+      } else {
+        // If minOut is 0 (e.g. 100% slippage), allow any price. Set a very large number.
+        maxPriceNumer = MAX_PRICE_DENOM * 1_000_000n; 
+      }
+
+      if (normTokenFrom === normPoolX) {
+        // Swap X for Y
+        tx = LiquidityPool.swapXForY({
+          poolId,
+          coinInIds,
+          amountIn: amountInRaw,
+          minOut: minOutRaw,
+          maxPriceNumer: maxPriceNumer.toString(),
+          maxPriceDenom: MAX_PRICE_DENOM.toString(),
+          deadlineMs,
+          tokenXType: bestPool?.tokenX || '',
+          tokenYType: bestPool?.tokenY || '',
+        });
+      } else {
+        // Swap Y for X
+        tx = LiquidityPool.swapYForX({
+          poolId,
+          coinInIds,
+          amountIn: amountInRaw,
+          minOut: minOutRaw,
+          maxPriceNumer: maxPriceNumer.toString(),
+          maxPriceDenom: MAX_PRICE_DENOM.toString(),
+          deadlineMs,
+          tokenXType: bestPool?.tokenX || '',
+          tokenYType: bestPool?.tokenY || '',
+        });
+      }
 
       signAndExecute(
-        {
-          transaction: tx,
-        },
+        { transaction: tx },
         {
           onSuccess: (result: any) => {
-            console.log('Swap successful:', result);
-            setSuccess('Swap successful! Transaction: ' + result.digest);
+            addToast('Swap successful!', 'success', result.digest, SUI_CONFIG.network);
             setAmountIn('');
+            // Invalidate balances and tokens to update UI
+            queryClient.invalidateQueries({ queryKey: ['balance'] });
+            queryClient.invalidateQueries({ queryKey: ['allTokens'] });
+            queryClient.invalidateQueries({ queryKey: ['best-pool'] });
           },
           onError: (error: any) => {
             console.error('Swap failed:', error);
-            setError('Swap failed: ' + error.message);
+            const friendly = parseTransactionError(error);
+            addToast(`Swap failed: ${friendly}`, 'error');
           },
         }
       );
     } catch (error: any) {
       console.error('Error building transaction:', error);
-      setError('Error: ' + error.message);
+      addToast(`Swap failed: ${error.message ?? 'Unknown error'}`, 'error');
     } finally {
       setLoading(false);
     }
@@ -202,33 +310,8 @@ export function Swap() {
 
   return (
     <div className="max-w-2xl mx-auto">
+      <ToastContainer />
       <h1 className="text-3xl font-bold mb-8">Swap Tokens</h1>
-
-        {/* Error/Success Messages */}
-        {error && (
-          <div className="mb-4 p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-200">
-            <div className="flex items-start">
-              <span className="mr-2">⚠️</span>
-              <div>
-                <div className="font-semibold">Error</div>
-                <div className="text-sm mt-1">{error}</div>
-              </div>
-            </div>
-          </div>
-        )}
-      
-        {success && (
-          <div className="mb-4 p-4 bg-green-900/50 border border-green-500 rounded-lg text-green-200">
-            <div className="flex items-start">
-              <span className="mr-2">✅</span>
-              <div>
-                <div className="font-semibold">Success</div>
-                <div className="text-sm mt-1">{success}</div>
-              </div>
-            </div>
-          </div>
-        )}
-
         {!poolId && tokenFrom && tokenTo && !tokensLoading && (
           <div className="mb-4 p-4 bg-yellow-900/50 border border-yellow-500 rounded-lg text-yellow-200">
             <div className="flex items-start">
@@ -257,99 +340,180 @@ export function Swap() {
           </div>
         )}
 
-      <div className="card">
+      <div className="card space-y-6">
         {/* From Token */}
-        <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-300 mb-2">From</label>
-          <div className="flex gap-2">
-            {tokensLoading ? (
-              <div className="input flex-shrink-0">Loading tokens...</div>
-            ) : tokens.length > 0 ? (
-              <select
-                className="input flex-shrink-0"
-                value={tokenFrom?.address || ''}
-                onChange={(e) => {
-                  const next = tokens.find((t) => t.address === e.target.value) || null;
-                  setTokenFrom(next);
-                  if (next && tokenTo && next.address === tokenTo.address) {
-                    const other = tokens.find((t) => t.address !== next.address) || null;
-                    setTokenTo(other);
-                  }
-                }}
+        <div className="rounded-2xl border border-gray-700 bg-gray-800/60 p-4 space-y-3">
+          <div className="flex items-center justify-between text-sm text-gray-400">
+            <span>From</span>
+            {account && tokenFrom && (
+              <button
+                className="text-xs text-primary-400 hover:text-primary-300 flex items-center gap-1"
+                onClick={handleSelectMax}
               >
-                {tokens.map((token) => (
-                  <option key={token.address} value={token.address}>
-                    {token.symbol}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <div className="input flex-shrink-0">No tokens discovered</div>
+                Balance: {formattedFromBalance.toFixed(4)} <TokenSymbol type={tokenFrom.address} /> • MAX
+              </button>
             )}
-            <input
-              type="text"
-              className="input flex-1"
-              placeholder="0.0"
-              value={amountIn}
-              onChange={(e) => setAmountIn(e.target.value)}
-            />
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2 rounded-2xl border border-gray-700 bg-gray-900/60 px-3 py-2">
+              {tokenFrom ? (
+                <TokenIcon symbol={tokenFrom.symbol} logoUrl={tokenFrom.logoUrl} size="sm" />
+              ) : (
+                <div className="h-6 w-6 rounded-full bg-gray-700 animate-pulse" />
+              )}
+              {tokensLoading ? (
+                <span className="text-xs text-gray-400">Loading…</span>
+              ) : tokens.length > 0 ? (
+                <select
+                  className="bg-transparent text-sm font-medium focus:outline-none"
+                  value={tokenFrom?.address || ''}
+                  onChange={(e) => {
+                    const next = tokens.find((t) => t.address === e.target.value) || null;
+                    setTokenFrom(next);
+                    if (next && tokenTo && next.address === tokenTo.address) {
+                      const other = tokens.find((t) => t.address !== next.address) || null;
+                      setTokenTo(other);
+                    }
+                  }}
+                >
+                  {tokens.map((token) => (
+                    <option key={token.address} value={token.address}>
+                      {token.symbol}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="text-xs text-gray-400">No tokens</span>
+              )}
+            </div>
+            <div className="flex-1">
+              <input
+                type="text"
+                className="input w-full text-2xl"
+                placeholder="0.0"
+                value={amountIn}
+                onChange={(e) => setAmountIn(e.target.value)}
+              />
+              {inlineError && (
+                <p className="mt-1 text-xs text-red-400">{inlineError}</p>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Swap Direction Arrow */}
-        <div className="flex justify-center my-4">
+        <div className="flex justify-center">
           <button
-            className="p-2 bg-gray-700 rounded-lg hover:bg-gray-600 transition-colors"
-            onClick={() => {
-              const temp = tokenFrom;
-              setTokenFrom(tokenTo);
-              setTokenTo(temp);
-            }}
+            className="rounded-full border border-gray-700 bg-gray-800/60 p-3 hover:bg-gray-700 transition-colors"
+            onClick={handleFlipTokens}
+            aria-label="Flip tokens"
           >
-            ↓
+            <ArrowsRightLeftIcon className="h-5 w-5 text-gray-200" />
           </button>
         </div>
 
         {/* To Token */}
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-300 mb-2">To</label>
-          <div className="flex gap-2">
-            {tokensLoading ? (
-              <div className="input flex-shrink-0">Loading tokens...</div>
-            ) : tokens.length > 0 ? (
-              <select
-                className="input flex-shrink-0"
-                value={tokenTo?.address || ''}
-                onChange={(e) => {
-                  const next = tokens.find((t) => t.address === e.target.value) || null;
-                  setTokenTo(next);
-                  if (next && tokenFrom && next.address === tokenFrom.address) {
-                    const other = tokens.find((t) => t.address !== next.address) || null;
-                    setTokenFrom(other);
-                  }
-                }}
-              >
-                {tokens.map((token) => (
-                  <option key={token.address} value={token.address}>
-                    {token.symbol}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <div className="input flex-shrink-0">No tokens discovered</div>
+        <div className="rounded-2xl border border-gray-700 bg-gray-800/60 p-4 space-y-3">
+          <div className="flex items-center justify-between text-sm text-gray-400">
+            <span>To</span>
+            {tokenTo && (
+              <span>
+                Est. Received
+              </span>
             )}
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2 rounded-2xl border border-gray-700 bg-gray-900/60 px-3 py-2">
+              {tokenTo ? (
+                <TokenIcon symbol={tokenTo.symbol} logoUrl={tokenTo.logoUrl} size="sm" />
+              ) : (
+                <div className="h-6 w-6 rounded-full bg-gray-700 animate-pulse" />
+              )}
+              {tokensLoading ? (
+                <span className="text-xs text-gray-400">Loading…</span>
+              ) : tokens.length > 0 ? (
+                <select
+                  className="bg-transparent text-sm font-medium focus:outline-none"
+                  value={tokenTo?.address || ''}
+                  onChange={(e) => {
+                    const next = tokens.find((t) => t.address === e.target.value) || null;
+                    setTokenTo(next);
+                    if (next && tokenFrom && next.address === tokenFrom.address) {
+                      const other = tokens.find((t) => t.address !== next.address) || null;
+                      setTokenFrom(other);
+                    }
+                  }}
+                >
+                  {tokens.map((token) => (
+                    <option key={token.address} value={token.address}>
+                      {token.symbol}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="text-xs text-gray-400">No tokens</span>
+              )}
+            </div>
             <input
               type="text"
-              className="input flex-1"
+              className="input w-full text-2xl"
               placeholder="0.0"
-              value={expectedOut.toFixed(4)}
+              value={
+                expectedOutRaw > BigInt(0) && tokenTo
+                  ? formatSuiAmount(expectedOutRaw, tokenTo.decimals)
+                  : ''
+              }
               readOnly
             />
           </div>
         </div>
 
+
+        {ammQuote && tokenFrom && tokenTo && (
+          <div className="rounded-2xl border border-gray-700 bg-gray-900/60 p-4 space-y-2 text-sm text-gray-300">
+            <div className="flex justify-between">
+              <span>Ideal output (no fees)</span>
+              <span className="font-mono">
+                {formatSuiAmount(idealOutRaw, tokenTo.decimals)} {tokenTo.symbol}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>Expected output (after fees)</span>
+              <span className="font-mono">
+                {formatSuiAmount(expectedOutRaw, tokenTo.decimals)} {tokenTo.symbol}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>Price impact</span>
+              <span className={priceImpact > 1 ? 'text-amber-400 font-mono' : 'font-mono'}>
+                {priceImpact.toFixed(2)}%
+              </span>
+            </div>
+            <div className="pt-2 border-t border-gray-700 mt-2 text-xs text-gray-400">
+              <div className="flex justify-between">
+                <span>LP fee</span>
+                <span className="font-mono">
+                  {formatSuiAmount(ammQuote.lpFeeIn, tokenFrom.decimals)} {tokenFrom.symbol}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Protocol fee</span>
+                <span className="font-mono">
+                  {formatSuiAmount(ammQuote.protocolFeeIn, tokenFrom.decimals)} {tokenFrom.symbol}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Creator fee</span>
+                <span className="font-mono">
+                  {formatSuiAmount(ammQuote.creatorFeeIn, tokenFrom.decimals)} {tokenFrom.symbol}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Quote Info */}
-        {amountInNum > 0 && (
+        {amountInNum > 0 && tokenTo && ammQuote && (
           <div className="bg-gray-700 rounded-lg p-4 mb-6 space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Price</span>
@@ -366,7 +530,7 @@ export function Swap() {
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Minimum Received</span>
               <span>
-                {minOut.toFixed(4)} {tokenTo?.symbol ?? ''}
+                {formatSuiAmount(minOutRaw, tokenTo.decimals)} {tokenTo.symbol}
               </span>
             </div>
           </div>
@@ -382,15 +546,17 @@ export function Swap() {
               <button
                 key={option.label}
                 className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
-                  slippage === option.value
+                  (option.value === -1 && isCustomSlippage) ||
+                  (option.value !== -1 && !isCustomSlippage && slippage === option.value)
                     ? 'bg-primary-600 text-white'
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
                 onClick={() => {
                   if (option.value === -1) {
-                    // Custom
-                    setSlippage(parseFloat(customSlippage) / 100 || 0.005);
+                    setIsCustomSlippage(true);
+                    setSlippage(parseFloat(customSlippage || '0.5') / 100 || 0.005);
                   } else {
+                    setIsCustomSlippage(false);
                     setSlippage(option.value);
                   }
                 }}
@@ -399,7 +565,7 @@ export function Swap() {
               </button>
             ))}
           </div>
-          {slippage === -1 && (
+          {isCustomSlippage && (
             <input
               type="number"
               className="input mt-2 w-full"
@@ -428,19 +594,11 @@ export function Swap() {
 
         {/* Swap Button */}
         <button
-          className="btn-primary w-full"
+          className={`btn-primary w-full ${loading ? 'opacity-80' : ''}`}
           onClick={handleSwap}
-           disabled={loading || !account || !amountIn || !poolId || reserveX === 0 || reserveY === 0}
+          disabled={isSwapDisabled}
         >
-           {loading 
-            ? 'Swapping...' 
-            : !account 
-            ? 'Connect Wallet' 
-            : !poolId 
-            ? 'No Pool Available'
-            : reserveX === 0 || reserveY === 0
-            ? 'No Liquidity'
-            : 'Swap'}
+          {loading ? 'Swapping…' : buttonLabel}
         </button>
       </div>
 
@@ -449,7 +607,7 @@ export function Swap() {
         <h2 className="text-xl font-bold mb-4">Recent Swaps</h2>
         {!poolId ? (
           <div className="text-center text-gray-400 py-8">
-            Set `VITE_DEMO_POOL_1` in `.env` to see events
+            Select a token pair with an active pool to view recent swaps.
           </div>
         ) : eventsLoading ? (
           <div className="text-center text-gray-400 py-8">Loading events…</div>

@@ -4,6 +4,7 @@
  */
 
 import { SuiClient } from '@mysten/sui.js/client';
+import { normalizeSuiType } from './sui';
 
 export interface Token {
   address: string;
@@ -27,9 +28,11 @@ class TokenRegistry {
    * Fetch token metadata from chain
    */
   async fetchTokenMetadata(tokenType: string): Promise<Token | null> {
+    const normalizedType = normalizeSuiType(tokenType);
+
     // Check cache first
-    if (this.cache.has(tokenType)) {
-      return this.cache.get(tokenType)!;
+    if (this.cache.has(normalizedType)) {
+      return this.cache.get(normalizedType)!;
     }
 
     if (!this.client) {
@@ -38,23 +41,23 @@ class TokenRegistry {
 
     try {
       // For Sui native tokens, we can extract from the type string
-      const typeMatch = tokenType.match(/0x[a-f0-9]+::([^:]+)::([^:]+)/i);
+      const typeMatch = normalizedType.match(/0x[a-f0-9]+::([^:]+)::([^:]+)/i);
       if (typeMatch) {
         const [, , tokenName] = typeMatch;
-        
+
         // Try to fetch coin metadata if available
         try {
-          const metadata = await this.client.getCoinMetadata({ coinType: tokenType });
+          const metadata = await this.client.getCoinMetadata({ coinType: normalizedType });
           if (metadata) {
             const token: Token = {
-              address: tokenType,
+              address: normalizedType,
               symbol: metadata.symbol,
               name: metadata.name,
               decimals: metadata.decimals,
               logoUrl: metadata.iconUrl || undefined,
               verified: true,
             };
-            this.cache.set(tokenType, token);
+            this.cache.set(normalizedType, token);
             return token;
           }
         } catch (e) {
@@ -63,16 +66,16 @@ class TokenRegistry {
 
         // Fallback to basic info from type string
         const token: Token = {
-          address: tokenType,
+          address: normalizedType,
           symbol: tokenName.toUpperCase(),
           name: tokenName,
           decimals: 9, // Default decimals for Sui
           verified: false,
         };
-        this.cache.set(tokenType, token);
+        this.cache.set(normalizedType, token);
         return token;
       }
-      
+
       return null;
     } catch (error) {
       console.error('Failed to fetch token metadata:', error);
@@ -84,17 +87,19 @@ class TokenRegistry {
    * Get token from cache or fetch if not available
    */
   async getToken(tokenType: string): Promise<Token | null> {
-    if (this.cache.has(tokenType)) {
-      return this.cache.get(tokenType)!;
+    const normalizedType = normalizeSuiType(tokenType);
+    if (this.cache.has(normalizedType)) {
+      return this.cache.get(normalizedType)!;
     }
-    return this.fetchTokenMetadata(tokenType);
+    return this.fetchTokenMetadata(normalizedType);
   }
 
   /**
    * Add custom token to registry
    */
   addToken(token: Token) {
-    this.cache.set(token.address, token);
+    const normalizedType = normalizeSuiType(token.address);
+    this.cache.set(normalizedType, { ...token, address: normalizedType });
   }
 
   /**

@@ -1,4 +1,43 @@
+import { useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { SuiClient } from '@mysten/sui.js/client';
+import { SUI_CONFIG } from '../config/constants';
+import { poolCache } from '../lib/poolDiscovery';
+import { tokenRegistry } from '../lib/tokenRegistry';
+
 export function Home() {
+  const client = useMemo(() => new SuiClient({ url: SUI_CONFIG.rpcUrl }), []);
+
+  const { data: stats } = useQuery({
+    queryKey: ['protocol-stats'],
+    queryFn: async () => {
+      const pools = await poolCache.getPools(client);
+      let tvl = 0;
+      
+      for (const pool of pools) {
+        // Warm up cache
+        const tX = await tokenRegistry.getToken(pool.tokenX);
+        const tY = await tokenRegistry.getToken(pool.tokenY);
+        
+        const reserveX = Number(pool.reserveX) / Math.pow(10, tX?.decimals ?? 9);
+        const reserveY = Number(pool.reserveY) / Math.pow(10, tY?.decimals ?? 9);
+        
+        // Simplified TVL: 2 * min(reserveX, reserveY) assuming 1:1 value ratio roughly
+        // In a real app we'd need prices. This is just a rough activity metric.
+        tvl += (reserveX + reserveY); // Just sum of tokens for now, treating as "units"
+      }
+
+      return {
+        activePools: pools.length,
+        tvl: tvl, 
+        // Volume and LP positions would need an indexer
+        volume24h: 0,
+        lpPositions: 0
+      };
+    },
+    refetchInterval: 30000,
+  });
+
   return (
     <div className="max-w-6xl mx-auto">
       {/* Hero */}
@@ -51,20 +90,22 @@ export function Home() {
         <h2 className="text-2xl font-bold mb-6 text-center">Protocol Statistics</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="text-center">
-            <p className="text-3xl font-bold text-primary-500">$0</p>
-            <p className="text-sm text-gray-400 mt-1">Total Value Locked</p>
+            <p className="text-3xl font-bold text-primary-500">
+              {stats?.tvl ? `~${stats.tvl.toLocaleString(undefined, { maximumFractionDigits: 0 })}` : '$0'}
+            </p>
+            <p className="text-sm text-gray-400 mt-1">Total Liquidity (Units)</p>
           </div>
           <div className="text-center">
-            <p className="text-3xl font-bold text-primary-500">0</p>
+            <p className="text-3xl font-bold text-primary-500">{stats?.activePools ?? 0}</p>
             <p className="text-sm text-gray-400 mt-1">Active Pools</p>
           </div>
           <div className="text-center">
-            <p className="text-3xl font-bold text-primary-500">$0</p>
-            <p className="text-sm text-gray-400 mt-1">24h Volume</p>
+            <p className="text-3xl font-bold text-primary-500">—</p>
+            <p className="text-sm text-gray-400 mt-1">24h Volume (Coming Soon)</p>
           </div>
           <div className="text-center">
-            <p className="text-3xl font-bold text-primary-500">0</p>
-            <p className="text-sm text-gray-400 mt-1">LP Positions</p>
+            <p className="text-3xl font-bold text-primary-500">—</p>
+            <p className="text-sm text-gray-400 mt-1">LP Positions (Coming Soon)</p>
           </div>
         </div>
       </div>

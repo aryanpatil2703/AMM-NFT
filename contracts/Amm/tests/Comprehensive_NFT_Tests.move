@@ -276,7 +276,7 @@ module amm::comprehensive_nft_tests {
             // (values will be calculated based on current state)
             
             LPPositionNFT::transfer_position(position, LP1);
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
             ts::return_shared(nft_store);
             ts::return_shared(fee_store);
         };

@@ -45,7 +45,7 @@ module amm::comprehensive_amm_tests {
         // K should grow due to fees (not strictly constant, but should increase)
         assert!(k_after >= k_initial, 1);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -69,7 +69,7 @@ module amm::comprehensive_amm_tests {
         assert!(total_fee == expected_fee, 2);
         assert!(output > 0u128, 3);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -99,8 +99,8 @@ module amm::comprehensive_amm_tests {
         
         assert!(small_rate > large_rate, 4); // Better rate for small swaps
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
-        LiquidityPool::transfer_pool(pool2, ADMIN);
+        LiquidityPool::share_pool(pool);
+        LiquidityPool::share_pool(pool2);
         ts::end(scenario);
     }
 
@@ -123,7 +123,7 @@ module amm::comprehensive_amm_tests {
         assert!(rx == large_amount, 6);
         assert!(ry == large_amount, 7);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -149,7 +149,7 @@ module amm::comprehensive_amm_tests {
         
         assert!(actual_output == expected_output, 8);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -182,7 +182,7 @@ module amm::comprehensive_amm_tests {
             i = i + 1;
         };
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -201,7 +201,7 @@ module amm::comprehensive_amm_tests {
         // Required: 10_000 Y for 10_000 X, but providing 8_000 Y (20% off)
         let _ = LiquidityPool::add_liquidity(&mut pool, 10_000u128, 8_000u128);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -225,7 +225,7 @@ module amm::comprehensive_amm_tests {
         
         assert!(actual_lp == expected_lp, 10);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -252,7 +252,7 @@ module amm::comprehensive_amm_tests {
         assert!(actual_x == expected_x, 11);
         assert!(actual_y == expected_y, 12);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 
@@ -268,7 +268,7 @@ module amm::comprehensive_amm_tests {
         // Try to remove from empty pool
         let (_rx, _ry) = LiquidityPool::remove_liquidity(&mut pool, 100u128);
         
-        LiquidityPool::transfer_pool(pool, ADMIN);
+        LiquidityPool::share_pool(pool);
         ts::end(scenario);
     }
 }

@@ -18,7 +18,7 @@ module amm::stable_swap_pool_tests {
             let mut pool = StableSwapPool::new(TOKEN_X, TOKEN_Y, 100u128, 5, ctx);
             let minted = StableSwapPool::add_liquidity(&mut pool, 1000000u128, 1000000u128);
             assert!(minted > 0u128, 100);
-            StableSwapPool::transfer_pool(pool, ADMIN);
+            StableSwapPool::share_pool(pool);
         };
         test_scenario::end(scenario);
     }
@@ -36,7 +36,7 @@ module amm::stable_swap_pool_tests {
             // StableSwap D-invariant calculation is complex - just verify we get reasonable output
             // With 1M:1M liquidity and 1000 input, expect several hundred tokens minimum
             assert!(dy >= 500u128, 101);
-            StableSwapPool::transfer_pool(pool, ADMIN);
+            StableSwapPool::share_pool(pool);
         };
         test_scenario::end(scenario);
     }
@@ -52,7 +52,7 @@ module amm::stable_swap_pool_tests {
             let (_out, _, _) = StableSwapPool::swap_x_for_y(&mut pool, 20_000u128, 1u128);
             let d_after = StableSwapPool::get_d(&pool);
             assert!(d_after >= d_before, 300);
-            StableSwapPool::transfer_pool(pool, ADMIN);
+            StableSwapPool::share_pool(pool);
         };
         test_scenario::end(scenario);
     }

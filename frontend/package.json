@@ -8,9 +8,13 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest --run"
+    "test": "vitest --run",
+    "test:e2e:create_pool": "node scripts/e2e_create_pool.js",
+    "test:e2e:swap": "node scripts/e2e_swap.js",
+    "test:e2e:add_liquidity": "node scripts/e2e_add_liquidity.js"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
     "@mysten/dapp-kit": "^0.19.9",
     "@mysten/sui": "^1.45.0",
     "@mysten/sui.js": "^0.54.1",

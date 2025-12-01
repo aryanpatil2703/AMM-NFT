@@ -9,6 +9,8 @@ import { Pools } from './pages/Pools';
 import { PoolDetail } from './pages/PoolDetail';
 import { Positions } from './pages/Positions';
 import { PositionDetail } from './pages/PositionDetail';
+import { Settings } from './pages/Settings';
+import { Faucet } from './pages/Faucet';
 import { CreatePool } from './pages/CreatePool';
 import { Admin } from './pages/Admin';
 import { Docs } from './pages/Docs';
@@ -30,6 +32,8 @@ function App() {
                 <Route path="/pools/:poolId" element={<PoolDetail />} />
                 <Route path="/positions" element={<Positions />} />
                 <Route path="/positions/:positionId" element={<PositionDetail />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/faucet" element={<Faucet />} />
                 <Route path="/create-pool" element={<CreatePool />} />
                 <Route path="/admin" element={<Admin />} />
                 <Route path="/docs" element={<Docs />} />

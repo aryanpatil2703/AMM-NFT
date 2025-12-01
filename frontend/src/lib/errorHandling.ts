@@ -37,12 +37,21 @@ export function parseTransactionError(error: any): string {
       return 'Insufficient token balance';
     }
     
-    if (msg.includes('slippage') || msg.includes('min_out')) {
-      return 'Transaction would exceed slippage tolerance. Try increasing slippage or refresh quote.';
+    if (
+      msg.includes('e_insufficient_output') ||
+      msg.includes('insufficient output') ||
+      msg.includes('slippage') ||
+      msg.includes('min_out')
+    ) {
+      return 'Transaction would exceed slippage tolerance. Try increasing slippage or using a smaller trade size.';
     }
     
-    if (msg.includes('deadline')) {
-      return 'Transaction deadline exceeded. Please try again.';
+    if (msg.includes('e_invalid_price_limit') || msg.includes('invalid price limit')) {
+      return 'Swap price exceeded your limit. Relax the price limit or reduce trade size.';
+    }
+
+    if (msg.includes('e_deadline_exceeded') || msg.includes('deadline')) {
+      return 'Transaction deadline exceeded. Please increase the deadline and try again.';
     }
     
     if (msg.includes('pool not found') || msg.includes('pool does not exist')) {

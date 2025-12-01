@@ -1,5 +1,5 @@
 module amm::FeeDistributor {
-    use std::vector;
+    use sui::table::{Self, Table};
     use sui::object::{Self, UID};
     use sui::tx_context::{Self, TxContext};
     use sui::transfer;
@@ -19,19 +19,24 @@ module amm::FeeDistributor {
     // Global fee store shared across transactions (needs 'store' ability to be shared)
     public struct FeeStore has key, store {
         id: UID,
-        pools: vector<PoolFees>,
+        pools: Table<address, PoolFees>,
     }
 
     const EPOOL_NOT_FOUND: u64 = 300;
     const EINSUFFICIENT_FEES: u64 = 301;
 
     /// Initialize FeeStore and give it to tx sender
-    public fun initialize(ctx: &mut TxContext) {
+    fun init(ctx: &mut TxContext) {
         let store = FeeStore {
             id: object::new(ctx),
-            pools: vector::empty<PoolFees>()
+            pools: table::new(ctx)
         };
-        transfer::public_share_object(store);
+        transfer::share_object(store);
+    }
+
+    #[test_only]
+    public fun initialize(ctx: &mut TxContext) {
+        init(ctx)
     }
 
     /*
@@ -59,8 +64,20 @@ module amm::FeeDistributor {
         creator_fee_x: u128,
         creator_fee_y: u128
     ) {
-        let idx = find_or_create_pool(&mut store.pools, pool_id);
-        let pf = vector::borrow_mut(&mut store.pools, idx);
+        if (!table::contains(&store.pools, pool_id)) {
+             let pf = PoolFees {
+                pool_id,
+                lp_accrued_x: 0u128,
+                lp_accrued_y: 0u128,
+                protocol_accrued_x: 0u128,
+                protocol_accrued_y: 0u128,
+                creator_accrued_x: 0u128,
+                creator_accrued_y: 0u128,
+            };
+            table::add(&mut store.pools, pool_id, pf);
+        };
+
+        let pf = table::borrow_mut(&mut store.pools, pool_id);
         pf.lp_accrued_x = pf.lp_accrued_x + lp_fee_x;
         pf.lp_accrued_y = pf.lp_accrued_y + lp_fee_y;
         pf.protocol_accrued_x = pf.protocol_accrued_x + protocol_fee_x;
@@ -76,9 +93,8 @@ module amm::FeeDistributor {
         lp_amount: u128,
         total_supply: u128
     ): (u128, u128) {
-        let idx = find_pool_index(&store.pools, pool_id);
-        assert!(idx < vector::length(&store.pools), EPOOL_NOT_FOUND);
-        let pf = vector::borrow_mut(&mut store.pools, idx);
+        assert!(table::contains(&store.pools, pool_id), EPOOL_NOT_FOUND);
+        let pf = table::borrow_mut(&mut store.pools, pool_id);
 
         if (total_supply == 0u128 || lp_amount == 0u128) {
             return (0u128, 0u128)
@@ -97,9 +113,8 @@ module amm::FeeDistributor {
 
     /// Claim protocol fees (intended for protocol treasury / factory owner)
     public fun claim_protocol_fees(store: &mut FeeStore, pool_id: address): (u128, u128) {
-        let idx = find_pool_index(&store.pools, pool_id);
-        assert!(idx < vector::length(&store.pools), EPOOL_NOT_FOUND);
-        let pf = vector::borrow_mut(&mut store.pools, idx);
+        assert!(table::contains(&store.pools, pool_id), EPOOL_NOT_FOUND);
+        let pf = table::borrow_mut(&mut store.pools, pool_id);
         let amount_x = pf.protocol_accrued_x;
         let amount_y = pf.protocol_accrued_y;
         pf.protocol_accrued_x = 0u128;
@@ -109,9 +124,8 @@ module amm::FeeDistributor {
 
     /// Claim creator fees for pool creators
     public fun claim_creator_fees(store: &mut FeeStore, pool_id: address): (u128, u128) {
-        let idx = find_pool_index(&store.pools, pool_id);
-        assert!(idx < vector::length(&store.pools), EPOOL_NOT_FOUND);
-        let pf = vector::borrow_mut(&mut store.pools, idx);
+        assert!(table::contains(&store.pools, pool_id), EPOOL_NOT_FOUND);
+        let pf = table::borrow_mut(&mut store.pools, pool_id);
         let amount_x = pf.creator_accrued_x;
         let amount_y = pf.creator_accrued_y;
         pf.creator_accrued_x = 0u128;
@@ -121,9 +135,8 @@ module amm::FeeDistributor {
 
     /// Get accrued LP fees for visibility
     public fun get_lp_fees(store: &FeeStore, pool_id: address): (u128, u128) {
-        let idx = find_pool_index(&store.pools, pool_id);
-        if (idx < vector::length(&store.pools)) {
-            let pf = vector::borrow(&store.pools, idx);
+        if (table::contains(&store.pools, pool_id)) {
+            let pf = table::borrow(&store.pools, pool_id);
             (pf.lp_accrued_x, pf.lp_accrued_y)
         } else {
             (0u128, 0u128)
@@ -132,9 +145,8 @@ module amm::FeeDistributor {
 
     /// Get accrued protocol fees for visibility
     public fun get_protocol_fees(store: &FeeStore, pool_id: address): (u128, u128) {
-        let idx = find_pool_index(&store.pools, pool_id);
-        if (idx < vector::length(&store.pools)) {
-            let pf = vector::borrow(&store.pools, idx);
+        if (table::contains(&store.pools, pool_id)) {
+            let pf = table::borrow(&store.pools, pool_id);
             (pf.protocol_accrued_x, pf.protocol_accrued_y)
         } else {
             (0u128, 0u128)
@@ -143,9 +155,8 @@ module amm::FeeDistributor {
 
     /// Get accrued creator fees for visibility
     public fun get_creator_fees(store: &FeeStore, pool_id: address): (u128, u128) {
-        let idx = find_pool_index(&store.pools, pool_id);
-        if (idx < vector::length(&store.pools)) {
-            let pf = vector::borrow(&store.pools, idx);
+        if (table::contains(&store.pools, pool_id)) {
+            let pf = table::borrow(&store.pools, pool_id);
             (pf.creator_accrued_x, pf.creator_accrued_y)
         } else {
             (0u128, 0u128)
@@ -162,9 +173,8 @@ module amm::FeeDistributor {
         total_supply: u128
     ): (u128, u128) {
         // Same logic as claim_lp_fees, but intended for immediate reinvestment
-        let idx = find_pool_index(&store.pools, pool_id);
-        assert!(idx < vector::length(&store.pools), EPOOL_NOT_FOUND);
-        let pf = vector::borrow_mut(&mut store.pools, idx);
+        assert!(table::contains(&store.pools, pool_id), EPOOL_NOT_FOUND);
+        let pf = table::borrow_mut(&mut store.pools, pool_id);
 
         if (total_supply == 0u128 || lp_amount == 0u128) {
             return (0u128, 0u128)
@@ -179,37 +189,5 @@ module amm::FeeDistributor {
         pf.lp_accrued_y = pf.lp_accrued_y - compound_y;
 
         (compound_x, compound_y)
-    }
-
-    fun find_or_create_pool(pools: &mut vector<PoolFees>, pool_id: address): u64 {
-        let idx = find_pool_index(pools, pool_id);
-        if (idx == vector::length(pools)) {
-            let pf = PoolFees {
-                pool_id,
-                lp_accrued_x: 0u128,
-                lp_accrued_y: 0u128,
-                protocol_accrued_x: 0u128,
-                protocol_accrued_y: 0u128,
-                creator_accrued_x: 0u128,
-                creator_accrued_y: 0u128,
-            };
-            vector::push_back(pools, pf);
-            vector::length(pools) - 1u64
-        } else {
-            idx
-        }
-    }
-
-    fun find_pool_index(list: &vector<PoolFees>, pool_id: address): u64 {
-        let len = vector::length(list);
-        let mut i = 0u64;
-        while (i < len) {
-            let pf = vector::borrow(list, i);
-            if (pf.pool_id == pool_id) {
-                return i
-            };
-            i = i + 1u64;
-        };
-        len
     }
 }

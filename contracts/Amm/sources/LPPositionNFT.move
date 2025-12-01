@@ -30,12 +30,17 @@ module amm::LPPositionNFT {
     const ENON_ZERO_LP: u64 = 102;
 
     /// Initialize NFT store and give it to tx sender
-    public fun initialize(ctx: &mut TxContext) {
+    fun init(ctx: &mut TxContext) {
         let store = NFTStore {
             id: object::new(ctx),
             next_id: 1u64,
         };
-        transfer::public_share_object(store);
+        transfer::share_object(store);
+    }
+
+    #[test_only]
+    public fun initialize(ctx: &mut TxContext) {
+        init(ctx)
     }
 
     /// Mint a new LP position NFT (returns the position object; caller should transfer to recipient)
@@ -202,10 +207,10 @@ module amm::LPPositionNFT {
 
     /// Returns live metadata for `pos` by querying pool reserves and FeeDistributor.
     /// DOES NOT change on-chain state.
-    public fun get_dynamic_metadata(
+    public fun get_dynamic_metadata<X, Y>(
         pos: &LPPosition,
-        pool: &LiquidityPool::Pool,
-        fee_store: &FeeDistributor::FeeStore
+        pool: &LiquidityPool::Pool<X, Y>,
+        fee_store: &FeeDistributor::FeeStore,
     ): PositionMetadata {
         // pool state
         let (reserve_x, reserve_y) = LiquidityPool::get_reserves(pool);

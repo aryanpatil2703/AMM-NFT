@@ -9,16 +9,60 @@ export function getFullFunctionName(moduleName: string, functionName: string): s
   return `${SUI_CONFIG.packageId}::${moduleName}::${functionName}`;
 }
 
-// Helper to format SUI amounts
-export function formatSuiAmount(amount: string | number, decimals: number = 9): string {
-  const num = typeof amount === 'string' ? parseFloat(amount) : amount;
-  return (num / Math.pow(10, decimals)).toFixed(4);
+// Helper to extract address from a type string (e.g. "0x2::sui::SUI" -> "0x2")
+export function extractAddressFromType(type: string): string {
+  if (!type) return '';
+  if (type.includes('::')) {
+    return type.split('::')[0];
+  }
+  return type;
 }
 
-// Helper to parse SUI amounts to smallest unit
+// Helper to normalize SUI address to 64 chars (0x + 64 hex)
+export function normalizeSuiAddress(address: string): string {
+  if (!address) return '';
+  let addr = address;
+  if (addr.startsWith('0x')) {
+    addr = addr.slice(2);
+  }
+  return '0x' + addr.padStart(64, '0');
+}
+
+// Helper to normalize SUI struct tag (e.g. 0x2::sui::SUI -> 0x00...02::sui::SUI)
+export function normalizeSuiType(type: string): string {
+  if (!type) return '';
+  const parts = type.split('::');
+  if (parts.length >= 1) {
+    parts[0] = normalizeSuiAddress(parts[0]);
+  }
+  return parts.join('::');
+}
+
+// -------------------------
+// Amount helpers
+// -------------------------
+
+// Helper to format SUI/token amounts for display
+export function formatSuiAmount(amount: string | number | bigint, decimals: number = 9): string {
+  const big = typeof amount === 'bigint' ? amount : BigInt(Math.floor(Number(amount)));
+  const base = BigInt(10) ** BigInt(decimals);
+  const whole = big / base;
+  const fraction = big % base;
+  const fractionStr = fraction.toString().padStart(decimals, '0').slice(0, 4);
+  return `${whole.toString()}.${fractionStr}`;
+}
+
+// Helper to parse user input (decimal string) to raw u128-compatible string
 export function parseSuiAmount(amount: string, decimals: number = 9): string {
-  const num = parseFloat(amount);
-  return Math.floor(num * Math.pow(10, decimals)).toString();
+  const trimmed = amount.trim();
+  if (!trimmed) return '0';
+  const [wholePart, fracPartRaw] = trimmed.split('.');
+  const fracPart = (fracPartRaw || '').padEnd(decimals, '0').slice(0, decimals);
+  const whole = BigInt(wholePart || '0');
+  const frac = BigInt(fracPart || '0');
+  const base = BigInt(10) ** BigInt(decimals);
+  const total = whole * base + frac;
+  return total.toString();
 }
 
 // Helper to shorten addresses
@@ -27,22 +71,91 @@ export function shortenAddress(address: string, chars: number = 4): string {
   return `${address.slice(0, chars + 2)}...${address.slice(-chars)}`;
 }
 
-// Helper to calculate price impact
+// Helper to calculate price impact (percentage) using CPMM formula
 export function calculatePriceImpact(
   amountIn: number,
   reserveIn: number,
   reserveOut: number
 ): number {
-  if (reserveIn === 0 || reserveOut === 0) return 0;
-  
+  if (reserveIn === 0 || reserveOut === 0 || amountIn <= 0) return 0;
+
   const spotPrice = reserveOut / reserveIn;
   const amountOut = (amountIn * reserveOut) / (reserveIn + amountIn);
   const executionPrice = amountOut / amountIn;
-  
+
+  if (spotPrice === 0) return 0;
   return ((spotPrice - executionPrice) / spotPrice) * 100;
 }
 
-// Helper to calculate expected output (constant product formula)
+// BigInt-based AMM quote result for constant product pools
+export type AmmQuote = {
+  idealOut: bigint; // output without fees
+  expectedOut: bigint; // output after LP/protocol/creator fees
+  priceImpactBps: bigint; // price impact in basis points
+  totalFeeIn: bigint; // total fee taken in token_in units
+  lpFeeIn: bigint;
+  protocolFeeIn: bigint;
+  creatorFeeIn: bigint;
+};
+
+// Core CPMM BigInt math matching Move-side behavior (approximate)
+export function getAmmQuote(
+  amountInRaw: bigint,
+  reserveInRaw: bigint,
+  reserveOutRaw: bigint,
+  feeBps: bigint = BigInt(30),
+  protocolFeeShareBps: bigint = BigInt(2000), // example: 20% of fee to protocol
+  creatorFeeBps: bigint = BigInt(200) // example: 2% of protocol share to creator
+): AmmQuote {
+  if (reserveInRaw === BigInt(0) || reserveOutRaw === BigInt(0) || amountInRaw === BigInt(0)) {
+    return {
+      idealOut: BigInt(0),
+      expectedOut: BigInt(0),
+      priceImpactBps: BigInt(0),
+      totalFeeIn: BigInt(0),
+      lpFeeIn: BigInt(0),
+      protocolFeeIn: BigInt(0),
+      creatorFeeIn: BigInt(0),
+    };
+  }
+
+  const BPS = BigInt(10_000);
+
+  // Ideal output (no fee): amount_out = amount_in * reserve_out / (reserve_in + amount_in)
+  const idealNum = amountInRaw * reserveOutRaw;
+  const idealDen = reserveInRaw + amountInRaw;
+  const idealOut = idealNum / idealDen;
+
+  // Fee-adjusted input
+  const amountInWithFee = (amountInRaw * (BPS - feeBps)) / BPS;
+  const num = amountInWithFee * reserveOutRaw;
+  const den = reserveInRaw + amountInWithFee;
+  const expectedOut = num / den;
+
+  const totalFeeIn = amountInRaw - amountInWithFee;
+  const protocolFeeIn = (totalFeeIn * protocolFeeShareBps) / BPS;
+  const creatorFeeIn = (protocolFeeIn * creatorFeeBps) / BPS;
+  const lpFeeIn = totalFeeIn - protocolFeeIn;
+
+  // Price impact in bps: (ideal_out - expected_out) / ideal_out * 10_000
+  let priceImpactBps = BigInt(0);
+  if (idealOut > BigInt(0)) {
+    const diff = idealOut - expectedOut;
+    priceImpactBps = (diff * BPS) / idealOut;
+  }
+
+  return {
+    idealOut,
+    expectedOut,
+    priceImpactBps,
+    totalFeeIn,
+    lpFeeIn,
+    protocolFeeIn,
+    creatorFeeIn,
+  };
+}
+
+// Legacy helper to calculate expected output (kept for compatibility with existing tests)
 export function calculateExpectedOutput(
   amountIn: number,
   reserveIn: number,
@@ -50,12 +163,15 @@ export function calculateExpectedOutput(
   feeBps: number = 30
 ): number {
   if (reserveIn === 0 || reserveOut === 0) return 0;
-  
-  const amountInWithFee = amountIn * (10000 - feeBps);
-  const numerator = amountInWithFee * reserveOut;
-  const denominator = (reserveIn * 10000) + amountInWithFee;
-  
-  return numerator / denominator;
+
+  const quote = getAmmQuote(
+    BigInt(Math.floor(amountIn)),
+    BigInt(Math.floor(reserveIn)),
+    BigInt(Math.floor(reserveOut)),
+    BigInt(feeBps)
+  );
+
+  return Number(quote.expectedOut);
 }
 
 // Helper to calculate required Y amount for adding liquidity
@@ -80,7 +196,7 @@ export function calculateLPTokens(
     // First LP
     return Math.sqrt(amountX * amountY);
   }
-  
+
   // Subsequent LPs
   return Math.min(
     (amountX * totalSupply) / reserveX,
@@ -208,4 +324,37 @@ export async function fetchPositionMetadata(
     console.error('fetchPositionMetadata error:', e);
     return null;
   }
+}
+
+// Helper to select coins with enough balance
+export async function selectCoinsWithBalance(
+  client: SuiClient,
+  owner: string,
+  coinType: string,
+  requiredAmount: bigint
+): Promise<string[]> {
+  let cursor: string | null | undefined = null;
+  let currentBalance = BigInt(0);
+  const selectedCoins: string[] = [];
+
+  do {
+    const coins = await client.getCoins({
+      owner,
+      coinType,
+      cursor,
+      limit: 50,
+    });
+
+    for (const coin of coins.data) {
+      selectedCoins.push(coin.coinObjectId);
+      currentBalance += BigInt(coin.balance);
+      if (currentBalance >= requiredAmount) {
+        return selectedCoins;
+      }
+    }
+
+    cursor = coins.nextCursor;
+  } while (cursor);
+
+  throw new Error(`Insufficient balance. Required: ${requiredAmount}, Available: ${currentBalance}`);
 }

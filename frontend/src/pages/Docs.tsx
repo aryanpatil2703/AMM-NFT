@@ -18,7 +18,7 @@ export function Docs() {
               Start Swapping
             </Link>
             <a
-              href={`https://testnet.suivision.xyz/package/${import.meta.env.VITE_PACKAGE_ID}`}
+              href={`https://testnet.suivision.xyz/package/${import.meta.env.VITE_AMM_PACKAGE_ID}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
@@ -123,12 +123,12 @@ export function Docs() {
             <div className="flex justify-between">
               <span className="text-gray-400">Package ID:</span>
               <a
-                href={`https://testnet.suivision.xyz/package/${import.meta.env.VITE_PACKAGE_ID}`}
+                href={`https://testnet.suivision.xyz/package/${import.meta.env.VITE_AMM_PACKAGE_ID}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-primary-500 hover:underline"
               >
-                {import.meta.env.VITE_PACKAGE_ID?.slice(0, 20)}...
+                {import.meta.env.VITE_AMM_PACKAGE_ID?.slice(0, 20)}...
               </a>
             </div>
           </div>

@@ -4,6 +4,8 @@ module amm::AMM {
     use sui::clock::Clock;
     use sui::object;
     use sui::transfer;
+    use sui::coin::{Self, Coin};
+    use sui::balance::{Self};
 
     use amm::LiquidityPool;
     use amm::StableSwapPool;
@@ -20,18 +22,38 @@ module amm::AMM {
         amount_y: u128,
     }
 
+    /// Event emitted when fees are claimed
+    public struct FeesClaimed has copy, drop {
+        position_id: address,
+        pool_id: address,
+        fee_x: u128,
+        fee_y: u128,
+    }
+
+    /// Event emitted when fees are auto-compounded
+    public struct FeesAutoCompounded has copy, drop {
+        position_id: address,
+        pool_id: address,
+        fee_x_compounded: u128,
+        fee_y_compounded: u128,
+        lp_minted: u128,
+    }
+
     // ---------------- StableSwap + NFT Wrappers ----------------
 
     /// Add liquidity to a StableSwap pool and mint an LP Position NFT
-    public entry fun add_liquidity_with_nft_stable(
-        pool: &mut StableSwapPool::StablePool,
+    public entry fun add_liquidity_with_nft_stable<X, Y>(
+        pool: &mut StableSwapPool::StablePool<X, Y>,
         nft_store: &mut LPPositionNFT::NFTStore,
-        amount_x: u128,
-        amount_y: u128,
+        coin_x: Coin<X>,
+        coin_y: Coin<Y>,
         metadata: vector<u8>,
         ctx: &mut TxContext
     ) {
-        let lp_minted = StableSwapPool::add_liquidity(pool, amount_x, amount_y);
+        let amount_x = (coin::value(&coin_x) as u128);
+        let amount_y = (coin::value(&coin_y) as u128);
+
+        let lp_minted = StableSwapPool::add_liquidity(pool, coin_x, coin_y);
 
         let pool_addr = StableSwapPool::get_pool_id(pool);
         let position = LPPositionNFT::mint(
@@ -57,41 +79,50 @@ module amm::AMM {
     }
 
     /// Add liquidity to an existing StableSwap LP position
-    public entry fun add_liquidity_to_position_stable(
-        pool: &mut StableSwapPool::StablePool,
+    public entry fun add_liquidity_to_position_stable<X, Y>(
+        pool: &mut StableSwapPool::StablePool<X, Y>,
         position: &mut LPPositionNFT::LPPosition,
-        amount_x: u128,
-        amount_y: u128,
+        coin_x: Coin<X>,
+        coin_y: Coin<Y>,
         ctx: &mut TxContext
     ) {
-        let lp_minted = StableSwapPool::add_liquidity(pool, amount_x, amount_y);
+        let amount_x = (coin::value(&coin_x) as u128);
+        let amount_y = (coin::value(&coin_y) as u128);
+
+        let lp_minted = StableSwapPool::add_liquidity(pool, coin_x, coin_y);
         LPPositionNFT::update_position_add(position, lp_minted, 0u128, 0u128);
         LPPositionNFT::update_initial_deposit(position, amount_x, amount_y);
     }
 
     /// Remove liquidity from a StableSwap LP position with min output checks
-    public entry fun remove_liquidity_from_position_stable(
-        pool: &mut StableSwapPool::StablePool,
+    public entry fun remove_liquidity_from_position_stable<X, Y>(
+        pool: &mut StableSwapPool::StablePool<X, Y>,
         position: &mut LPPositionNFT::LPPosition,
         lp_amount: u128,
         min_x: u128,
         min_y: u128,
         ctx: &mut TxContext
     ) {
-        let (amount_x, amount_y) = StableSwapPool::remove_liquidity(pool, lp_amount);
+        let (coin_x, coin_y) = StableSwapPool::remove_liquidity(pool, lp_amount, ctx);
+        let amount_x = (coin::value(&coin_x) as u128);
+        let amount_y = (coin::value(&coin_y) as u128);
 
         SlippageProtection::check_min_output(amount_x, min_x);
         SlippageProtection::check_min_output(amount_y, min_y);
+        
+        let sender = tx_context::sender(ctx);
+        transfer::public_transfer(coin_x, sender);
+        transfer::public_transfer(coin_y, sender);
 
         LPPositionNFT::update_position_remove(position, lp_amount, 0u128, 0u128);
         // Caller may burn the NFT if position.lp_amount == 0
     }
 
     /// Auto-compound fees for a StableSwap LP position
-    public entry fun auto_compound_fees_for_position_stable(
+    public entry fun auto_compound_fees_for_position_stable<X, Y>(
         fee_store: &mut FeeDistributor::FeeStore,
         position: &mut LPPositionNFT::LPPosition,
-        pool: &mut StableSwapPool::StablePool,
+        pool: &mut StableSwapPool::StablePool<X, Y>,
         ctx: &mut TxContext
     ) {
         let pool_id = LPPositionNFT::get_pool_id(position);
@@ -106,7 +137,9 @@ module amm::AMM {
         );
 
         if (fee_x > 0u128 && fee_y > 0u128) {
-            let lp_minted = StableSwapPool::add_liquidity(pool, fee_x, fee_y);
+            let (coin_x, coin_y) = StableSwapPool::withdraw_fees(pool, fee_x, fee_y, ctx);
+            
+            let lp_minted = StableSwapPool::add_liquidity(pool, coin_x, coin_y);
 
             LPPositionNFT::update_position_add(position, lp_minted, 0u128, 0u128);
             LPPositionNFT::update_initial_deposit(position, fee_x, fee_y);
@@ -121,35 +154,21 @@ module amm::AMM {
         };
     }
 
-    /// Event emitted when fees are claimed
-    public struct FeesClaimed has copy, drop {
-        position_id: address,
-        pool_id: address,
-        fee_x: u128,
-        fee_y: u128,
-    }
-
-    /// Event emitted when fees are auto-compounded
-    public struct FeesAutoCompounded has copy, drop {
-        position_id: address,
-        pool_id: address,
-        fee_x_compounded: u128,
-        fee_y_compounded: u128,
-        lp_minted: u128,
-    }
-
     //
     // Add liquidity + mint an LP Position NFT (high-level convenience)
     //
-    public entry fun add_liquidity_with_nft(
-        pool: &mut LiquidityPool::Pool,
+    public entry fun add_liquidity_with_nft<X, Y>(
+        pool: &mut LiquidityPool::Pool<X, Y>,
         nft_store: &mut LPPositionNFT::NFTStore,
-        amount_x: u128,
-        amount_y: u128,
+        coin_x: Coin<X>,
+        coin_y: Coin<Y>,
         metadata: vector<u8>,
         ctx: &mut TxContext
     ) {
-        let lp_minted = LiquidityPool::add_liquidity(pool, amount_x, amount_y);
+        let amount_x = (coin::value(&coin_x) as u128);
+        let amount_y = (coin::value(&coin_y) as u128);
+
+        let lp_minted = LiquidityPool::add_liquidity(pool, coin_x, coin_y);
 
         let pool_addr = LiquidityPool::get_pool_id(pool);
         let position = LPPositionNFT::mint(
@@ -176,16 +195,19 @@ module amm::AMM {
     }
 
     //
-    // Add liquidity to an existing position (no coin movement here)
+    // Add liquidity to an existing position
     //
-    public entry fun add_liquidity_to_position(
-        pool: &mut LiquidityPool::Pool,
+    public entry fun add_liquidity_to_position<X, Y>(
+        pool: &mut LiquidityPool::Pool<X, Y>,
         position: &mut LPPositionNFT::LPPosition,
-        amount_x: u128,
-        amount_y: u128,
+        coin_x: Coin<X>,
+        coin_y: Coin<Y>,
         ctx: &mut TxContext
     ) {
-        let lp_minted = LiquidityPool::add_liquidity(pool, amount_x, amount_y);
+        let amount_x = (coin::value(&coin_x) as u128);
+        let amount_y = (coin::value(&coin_y) as u128);
+
+        let lp_minted = LiquidityPool::add_liquidity(pool, coin_x, coin_y);
         LPPositionNFT::update_position_add(position, lp_minted, 0u128, 0u128);
         LPPositionNFT::update_initial_deposit(position, amount_x, amount_y);
     }
@@ -193,18 +215,24 @@ module amm::AMM {
     //
     // Remove liquidity from a position and update NFT (burn must be handled by caller)
     //
-    public entry fun remove_liquidity_from_position(
-        pool: &mut LiquidityPool::Pool,
+    public entry fun remove_liquidity_from_position<X, Y>(
+        pool: &mut LiquidityPool::Pool<X, Y>,
         position: &mut LPPositionNFT::LPPosition,
         lp_amount: u128,
         min_x: u128,
         min_y: u128,
         ctx: &mut TxContext
     ) {
-        let (amount_x, amount_y) = LiquidityPool::remove_liquidity(pool, lp_amount);
+        let (coin_x, coin_y) = LiquidityPool::remove_liquidity(pool, lp_amount, ctx);
+        let amount_x = (coin::value(&coin_x) as u128);
+        let amount_y = (coin::value(&coin_y) as u128);
 
         SlippageProtection::check_min_output(amount_x, min_x);
         SlippageProtection::check_min_output(amount_y, min_y);
+        
+        let sender = tx_context::sender(ctx);
+        transfer::public_transfer(coin_x, sender);
+        transfer::public_transfer(coin_y, sender);
 
         LPPositionNFT::update_position_remove(position, lp_amount, 0u128, 0u128);
 
@@ -214,10 +242,10 @@ module amm::AMM {
     //
     // Claim fees for an LP position (reads LP position and pool, asks FeeDistributor to compute)
     //
-    public entry fun claim_fees_for_position(
+    public entry fun claim_fees_for_position<X, Y>(
         fee_store: &mut FeeDistributor::FeeStore,
         position: &LPPositionNFT::LPPosition,
-        pool: &LiquidityPool::Pool,
+        pool: &mut LiquidityPool::Pool<X, Y>,
         ctx: &mut TxContext
     ) {
         let pool_id = LPPositionNFT::get_pool_id(position);
@@ -237,21 +265,27 @@ module amm::AMM {
             fee_x,
             fee_y
         });
+
+        // Withdraw coins from pool and transfer to user
+        let (coin_x, coin_y) = LiquidityPool::withdraw_fees(pool, fee_x, fee_y, ctx);
+        let sender = tx_context::sender(ctx);
+        transfer::public_transfer(coin_x, sender);
+        transfer::public_transfer(coin_y, sender);
     }
 
     /// Auto-compound fees for a position: claim fees and immediately reinvest them as liquidity
     /// This increases the LP position size without requiring manual reinvestment
-    public entry fun auto_compound_fees_for_position(
+    public entry fun auto_compound_fees_for_position<X, Y>(
         fee_store: &mut FeeDistributor::FeeStore,
         position: &mut LPPositionNFT::LPPosition,
-        pool: &mut LiquidityPool::Pool,
+        pool: &mut LiquidityPool::Pool<X, Y>,
         ctx: &mut TxContext
     ) {
         let pool_id = LPPositionNFT::get_pool_id(position);
         let lp_amount = LPPositionNFT::get_lp_amount(position);
         let total_lp = LiquidityPool::get_total_lp(pool);
 
-        // Claim fees via auto-compound
+        // Claim fees via auto-compound (updates bookkeeping)
         let (fee_x, fee_y) = FeeDistributor::auto_compound_lp_fees(
             fee_store,
             pool_id,
@@ -259,9 +293,11 @@ module amm::AMM {
             total_lp
         );
 
-        // If there are fees to compound, add them back as liquidity
+        // If there are fees to compound, withdraw them as coins and add back as liquidity
         if (fee_x > 0u128 && fee_y > 0u128) {
-            let lp_minted = LiquidityPool::add_liquidity(pool, fee_x, fee_y);
+            let (coin_x, coin_y) = LiquidityPool::withdraw_fees(pool, fee_x, fee_y, ctx);
+            
+            let lp_minted = LiquidityPool::add_liquidity(pool, coin_x, coin_y);
             
             // Update position with the newly minted LP tokens
             LPPositionNFT::update_position_add(position, lp_minted, 0u128, 0u128);
@@ -278,55 +314,63 @@ module amm::AMM {
     }
 
     //
-    // Swap wrapper with slippage protection. All numeric amounts (u128).
-    // swap_x_for_y = true => X -> Y swap; false => Y -> X swap
+    // Swap wrappers
     //
-    public entry fun swap_with_protection(
-        pool: &mut LiquidityPool::Pool,
+    
+    public entry fun swap_x_for_y<X, Y>(
+        pool: &mut LiquidityPool::Pool<X, Y>,
         fee_store: &mut FeeDistributor::FeeStore,
-        amount_in: u128,
+        coin_in: Coin<X>,
         min_out: u128,
         max_price_numer: u128,
         max_price_denom: u128,
         deadline_ms: u64,
         clock_ref: &Clock,
-        swap_x_for_y: bool,
         ctx: &mut TxContext
     ) {
-        if (swap_x_for_y) {
-            // call the pool entry swap with full arguments
-            LiquidityPool::swap_x_for_y_entry(
-                pool,
-                fee_store,
-                amount_in,
-                min_out,
-                max_price_numer,
-                max_price_denom,
-                deadline_ms,
-                clock_ref,
-                ctx
-            );
-        } else {
-            LiquidityPool::swap_y_for_x_entry(
-                pool,
-                fee_store,
-                amount_in,
-                min_out,
-                max_price_numer,
-                max_price_denom,
-                deadline_ms,
-                clock_ref,
-                ctx
-            );
-        };
+        LiquidityPool::swap_x_for_y_entry(
+            pool,
+            fee_store,
+            coin_in,
+            min_out,
+            max_price_numer,
+            max_price_denom,
+            deadline_ms,
+            clock_ref,
+            ctx
+        );
+    }
+
+    public entry fun swap_y_for_x<X, Y>(
+        pool: &mut LiquidityPool::Pool<X, Y>,
+        fee_store: &mut FeeDistributor::FeeStore,
+        coin_in: Coin<Y>,
+        min_out: u128,
+        max_price_numer: u128,
+        max_price_denom: u128,
+        deadline_ms: u64,
+        clock_ref: &Clock,
+        ctx: &mut TxContext
+    ) {
+        LiquidityPool::swap_y_for_x_entry(
+            pool,
+            fee_store,
+            coin_in,
+            min_out,
+            max_price_numer,
+            max_price_denom,
+            deadline_ms,
+            clock_ref,
+            ctx
+        );
     }
 
     //
     // Utility: read position metrics (value + impermanent loss)
     //
-    public fun get_position_metrics(
+    public fun get_position_metrics<X, Y>(
         position: &LPPositionNFT::LPPosition,
-        pool: &LiquidityPool::Pool
+        pool: &LiquidityPool::Pool<X, Y>
     ): (u128, u128, u128) {
         let (reserve_x, reserve_y) = LiquidityPool::get_reserves(pool);
         let total_lp = LiquidityPool::get_total_lp(pool);

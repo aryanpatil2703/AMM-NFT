@@ -47,17 +47,29 @@ export const DEMO_TOKENS = [
     symbol: 'SUI',
     name: 'Sui',
     decimals: 9,
-    logoUrl: '/tokens/sui.svg', // Add token logo
+    logoUrl: '/tokens/sui.svg',
   },
-  // Note: Add actual token addresses from your deployed contracts or popular tokens on Sui
-  // Example structure for production tokens:
-  // {
-  //   address: '0xYourActualTokenAddress::module::TokenType',
-  //   symbol: 'TOKEN',
-  //   name: 'Token Name',
-  //   decimals: 9,
-  //   logoUrl: '/tokens/token.svg',
-  // },
+  {
+    address: '0xa1ec7fc00a6f40db9693ad1415d0c193ad3906494428cf252621037bd7117e29::usdc::USDC', // Mock USDC
+    symbol: 'USDC',
+    name: 'USD Coin (Mock)',
+    decimals: 6,
+    logoUrl: 'https://assets.coingecko.com/coins/images/6319/small/USD_Coin_icon.png',
+  },
+  {
+    address: '0xaf8cd5edc19c4512f4259f0bee101a40d41ebed738ade5874359610ef8eeced5::coin::COIN', // Mock ETH
+    symbol: 'ETH',
+    name: 'Ethereum (Mock)',
+    decimals: 8,
+    logoUrl: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png',
+  },
+  {
+    address: '0x027792d9fed7f9844eb4839566001bb6f6cb4804f66aa2da6fe1ee242d896881::coin::COIN', // Mock BTC
+    symbol: 'BTC',
+    name: 'Bitcoin (Mock)',
+    decimals: 8,
+    logoUrl: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png',
+  },
 ];
 
 // Helper to add custom tokens dynamically

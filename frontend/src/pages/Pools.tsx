@@ -1,40 +1,52 @@
 import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { SUI_CONFIG } from '../config/constants';
 import { SuiClient } from '@mysten/sui.js/client';
-
-type PoolSummary = {
-  id: string;
-  tokenX: string;
-  tokenY: string;
-  feeBps: number;
-  reserveX?: number;
-  reserveY?: number;
-  tvl?: string;
-};
+import { SUI_CONFIG } from '../config/constants';
+import { poolCache, type PoolInfo } from '../lib/poolDiscovery';
+import { tokenRegistry } from '../lib/tokenRegistry';
+import { TokenSymbol } from '../components/TokenSymbol';
+import { TokenAmount } from '../components/TokenAmount';
 
 export function Pools() {
-  const client = new SuiClient({ url: SUI_CONFIG.rpcUrl });
+  const client = useMemo(() => new SuiClient({ url: SUI_CONFIG.rpcUrl }), []);
 
-  // Fetch pools from Factory object (pools vector of addresses)
-  const { data: pools, isLoading, error } = useQuery<PoolSummary[]>({
-    queryKey: ['pools', SUI_CONFIG.factoryId],
+  const { data: pools, isLoading, error } = useQuery<PoolInfo[]>({
+    queryKey: ['pools', 'all'],
     queryFn: async () => {
-      if (!SUI_CONFIG.factoryId) return [];
-      const obj = await client.getObject({ id: SUI_CONFIG.factoryId, options: { showContent: true } });
-      const content: any = obj.data?.content as any;
-      if (!content || content.dataType !== 'moveObject') return [];
-      const fields = content.fields as any;
-      const poolsVec = (fields.pools || []) as Array<any>;
-      // Each PoolInfo likely contains { id, token_x, token_y, fee_bps }
-      const list: PoolSummary[] = poolsVec.map((pi: any) => ({
-        id: pi.pool_id || pi.id || pi,
-        tokenX: (pi.token_x_symbol || 'SUI'),
-        tokenY: (pi.token_y_symbol || 'SUI'),
-        feeBps: Number(pi.fee_bps ?? 30),
-      }));
-      return list;
+      const discovered = await poolCache.getPools(client);
+
+      // Warm token metadata cache and estimate TVL (SUI-denominated heuristic)
+      for (const pool of discovered) {
+        void tokenRegistry.getToken(pool.tokenX);
+        void tokenRegistry.getToken(pool.tokenY);
+      }
+
+      return discovered;
     },
+  });
+
+  const { data: tvlMap } = useQuery<Record<string, number>>({
+    queryKey: ['pools', 'tvl'],
+    queryFn: async () => {
+      const result: Record<string, number> = {};
+      const list = (await poolCache.getPools(client)) || [];
+
+      for (const pool of list) {
+        const tokenXMeta = await tokenRegistry.getToken(pool.tokenX);
+        const tokenYMeta = await tokenRegistry.getToken(pool.tokenY);
+
+        const reserveX = Number(pool.reserveX ?? '0') / Math.pow(10, tokenXMeta?.decimals ?? 9);
+        const reserveY = Number(pool.reserveY ?? '0') / Math.pow(10, tokenYMeta?.decimals ?? 9);
+
+        // Simple heuristic: assume both tokens roughly equal in value and express TVL as 2 * min(reserveX, reserveY)
+        const tvl = 2 * Math.min(reserveX, reserveY);
+        result[pool.objectId] = tvl;
+      }
+
+      return result;
+    },
+    enabled: !!pools && pools.length > 0,
   });
 
   return (
@@ -63,24 +75,26 @@ export function Pools() {
           </div>
         ) : (
           (pools || []).map((pool) => (
-            <Link key={pool.id} to={`/pools/${pool.id}`} className="card hover:border-primary-500 transition-colors">
+            <Link key={pool.objectId} to={`/pools/${pool.objectId}`} className="card hover:border-primary-500 transition-colors">
               <div className="flex justify-between items-center">
                 <div>
-                  <h3 className="text-xl font-bold mb-2">
-                    {pool.tokenX}/{pool.tokenY}
+                  <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
+                    <TokenSymbol type={pool.tokenX} /> / <TokenSymbol type={pool.tokenY} />
                   </h3>
                   <div className="flex gap-4 text-sm text-gray-400">
-                    <span>Fee: {pool.feeBps / 100}%</span>
-                    <span>TVL: {pool.tvl}</span>
+                    <span>Fee: {pool.feeTier / 100}%</span>
+                    <span>
+                      TVL: {tvlMap && tvlMap[pool.objectId] ? `${tvlMap[pool.objectId].toFixed(2)} (est.)` : '—'}
+                    </span>
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="text-sm text-gray-400 mb-1">Reserves</div>
                   <div className="font-mono text-sm">
-                    {pool.reserveX ?? '—'} {pool.tokenX}
+                    <TokenAmount amount={pool.reserveX ?? '0'} tokenType={pool.tokenX} /> <TokenSymbol type={pool.tokenX} />
                   </div>
                   <div className="font-mono text-sm">
-                    {pool.reserveY ?? '—'} {pool.tokenY}
+                    <TokenAmount amount={pool.reserveY ?? '0'} tokenType={pool.tokenY} /> <TokenSymbol type={pool.tokenY} />
                   </div>
                 </div>
               </div>

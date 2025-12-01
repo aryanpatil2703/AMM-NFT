@@ -3,7 +3,10 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { suiClient } from '../lib/sui';
 import { useSignAndExecuteTransaction } from '@mysten/dapp-kit';
-import { buildClaimFeesTx, buildAutoCompoundTx, buildTransferNFTTx, buildBurnNFTTx } from '../lib/transactionBuilders';
+import { FeeDistributor } from '../lib/contracts/FeeDistributor';
+import { LPPositionNFT } from '../lib/contracts/LPPositionNFT';
+import { TokenSymbol } from '../components/TokenSymbol';
+import { TokenAmount } from '../components/TokenAmount';
 
 export function PositionDetail() {
   const { positionId } = useParams();
@@ -21,46 +24,88 @@ export function PositionDetail() {
     ? (obj as any)?.data?.content?.fields
     : null;
 
+  const { data: poolInfo } = useQuery({
+    queryKey: ['pool-info', fields?.pool_id],
+    queryFn: async () => {
+      if (!fields?.pool_id) return null;
+      const pools = await (await import('../lib/poolDiscovery')).discoverPools(suiClient);
+      return pools.find((p) => p.objectId === fields.pool_id) ?? null;
+    },
+    enabled: !!fields?.pool_id,
+  });
+
   const position = {
     id: positionId,
-    poolId: fields?.pool?.id || '',
-    tokenX: fields?.token_x_symbol || 'Token X',
-    tokenY: fields?.token_y_symbol || 'Token Y',
-    currentX: Number(fields?.current_x || 0),
-    currentY: Number(fields?.current_y || 0),
-    initialX: Number(fields?.initial_x || 0),
-    initialY: Number(fields?.initial_y || 0),
-    feesX: Number(fields?.fees_x || 0),
-    feesY: Number(fields?.fees_y || 0),
+    poolId: fields?.pool_id || '',
+    tokenX: poolInfo?.tokenX || 'Token X',
+    tokenY: poolInfo?.tokenY || 'Token Y',
+    initialX: Number(fields?.initial_deposit_x || 0),
+    initialY: Number(fields?.initial_deposit_y || 0),
+    feesX: Number(fields?.accrued_fee_x || 0),
+    feesY: Number(fields?.accrued_fee_y || 0),
     lpAmount: Number(fields?.lp_amount || 0),
-    impermanentLoss: Number(fields?.impermanent_loss || 0),
+    currentX: 0,
+    currentY: 0,
+    impermanentLoss: 0,
   };
+
+  if (poolInfo && position.lpAmount > 0) {
+    const reserveX = Number(poolInfo.reserveX);
+    const reserveY = Number(poolInfo.reserveY);
+    const totalLP = Number(poolInfo.lpSupply);
+    
+    if (totalLP > 0) {
+      const share = position.lpAmount / totalLP;
+      position.currentX = share * reserveX;
+      position.currentY = share * reserveY;
+
+      // Calculate IL
+      const initialValue = position.initialX + position.initialY; // Simplified valuation
+      const currentValue = position.currentX + position.currentY;
+      // Note: Real IL calc requires price ratio, this is just PnL for now which is often what users want to see "value change"
+      // For strict IL, we'd need the formula from Positions.tsx or contract
+      // Let's use the simple value change % for now as "IL/PnL"
+      if (initialValue > 0) {
+        position.impermanentLoss = ((currentValue - initialValue) / initialValue) * 100;
+      }
+    }
+  }
 
   const { mutate: signAndExecute } = useSignAndExecuteTransaction();
   const onClaimFees = () => {
-    if (!positionId || !position.poolId) return;
-    const tx = buildClaimFeesTx({ poolId: position.poolId, positionId: positionId });
+    if (!positionId || !position.poolId || !poolInfo) return;
+    const tx = FeeDistributor.claimFees({ 
+      poolId: position.poolId, 
+      positionId: positionId,
+      tokenXType: poolInfo.tokenX,
+      tokenYType: poolInfo.tokenY
+    });
     signAndExecute({ transaction: tx }, { onSuccess: (r: any) => alert('Fees claimed: ' + r.digest), onError: (e: any) => alert(e.message) });
   };
   const onAutoCompound = () => {
-    if (!positionId || !position.poolId) return;
-    const tx = buildAutoCompoundTx({ poolId: position.poolId, positionId: positionId });
+    if (!positionId || !position.poolId || !poolInfo) return;
+    const tx = FeeDistributor.autoCompound({ 
+      poolId: position.poolId, 
+      positionId: positionId,
+      tokenXType: poolInfo.tokenX,
+      tokenYType: poolInfo.tokenY
+    });
     signAndExecute({ transaction: tx }, { onSuccess: (r: any) => alert('Auto-compounded: ' + r.digest), onError: (e: any) => alert(e.message) });
   };
   const [recipient, setRecipient] = useState('');
   const onTransfer = () => {
     if (!positionId || !recipient) return;
-    const tx = buildTransferNFTTx({ positionId: positionId, recipient });
+    const tx = LPPositionNFT.transferPosition({ positionId: positionId, recipient });
     signAndExecute({ transaction: tx }, { onSuccess: (r: any) => alert('Transferred: ' + r.digest), onError: (e: any) => alert(e.message) });
   };
   const onBurn = () => {
     if (!positionId) return;
-    const tx = buildBurnNFTTx({ positionId: positionId });
+    const tx = LPPositionNFT.burn({ positionId: positionId });
     signAndExecute({ transaction: tx }, { onSuccess: (r: any) => alert('Burned: ' + r.digest), onError: (e: any) => alert(e.message) });
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-2xl mx-auto">
       <div className="mb-8">
         <Link to="/positions" className="text-primary-500 hover:text-primary-400 mb-4 inline-block">
           ← Back to Positions
@@ -73,8 +118,8 @@ export function PositionDetail() {
         {/* NFT Card */}
         <div className="card bg-gradient-to-br from-primary-600 to-primary-800">
           <div className="text-center py-12">
-            <h2 className="text-3xl font-bold mb-2">
-              {position.tokenX}/{position.tokenY}
+            <h2 className="text-3xl font-bold mb-2 flex items-center justify-center gap-2">
+              <TokenSymbol type={position.tokenX} /> / <TokenSymbol type={position.tokenY} />
             </h2>
             <p className="text-xl opacity-80">LP Position NFT</p>
             <p className="text-sm opacity-60 mt-4 font-mono">#{position.id?.slice(0, 16)}</p>
@@ -86,21 +131,21 @@ export function PositionDetail() {
           <h2 className="text-xl font-bold mb-4">Position Details</h2>
           <div className="space-y-4">
             <div className="flex justify-between">
-              <span className="text-gray-400">Current {position.tokenX}</span>
-              <span className="font-bold">{position.currentX.toLocaleString()}</span>
+              <span className="text-gray-400 flex items-center gap-1">Current <TokenSymbol type={position.tokenX} /></span>
+              <span className="font-bold"><TokenAmount amount={position.currentX} tokenType={position.tokenX} /></span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">Current {position.tokenY}</span>
-              <span className="font-bold">{position.currentY.toLocaleString()}</span>
+              <span className="text-gray-400 flex items-center gap-1">Current <TokenSymbol type={position.tokenY} /></span>
+              <span className="font-bold"><TokenAmount amount={position.currentY} tokenType={position.tokenY} /></span>
             </div>
             <div className="border-t border-gray-700 pt-4">
               <div className="flex justify-between">
-                <span className="text-gray-400">Initial {position.tokenX}</span>
-                <span>{position.initialX.toLocaleString()}</span>
+                <span className="text-gray-400 flex items-center gap-1">Initial <TokenSymbol type={position.tokenX} /></span>
+                <span><TokenAmount amount={position.initialX} tokenType={position.tokenX} /></span>
               </div>
               <div className="flex justify-between mt-2">
-                <span className="text-gray-400">Initial {position.tokenY}</span>
-                <span>{position.initialY.toLocaleString()}</span>
+                <span className="text-gray-400 flex items-center gap-1">Initial <TokenSymbol type={position.tokenY} /></span>
+                <span><TokenAmount amount={position.initialY} tokenType={position.tokenY} /></span>
               </div>
             </div>
           </div>
@@ -111,12 +156,12 @@ export function PositionDetail() {
           <h2 className="text-xl font-bold mb-4">Accumulated Fees</h2>
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-gray-400">{position.tokenX} Fees</span>
-              <span className="font-bold text-green-400">+{position.feesX}</span>
+              <span className="text-gray-400 flex items-center gap-1"><TokenSymbol type={position.tokenX} /> Fees</span>
+              <span className="font-bold text-green-400">+<TokenAmount amount={position.feesX} tokenType={position.tokenX} /></span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">{position.tokenY} Fees</span>
-              <span className="font-bold text-green-400">+{position.feesY}</span>
+              <span className="text-gray-400 flex items-center gap-1"><TokenSymbol type={position.tokenY} /> Fees</span>
+              <span className="font-bold text-green-400">+<TokenAmount amount={position.feesY} tokenType={position.tokenY} /></span>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2 mt-4">
@@ -143,7 +188,7 @@ export function PositionDetail() {
         <div className="card">
           <h2 className="text-xl font-bold mb-4">Actions</h2>
           <div className="grid grid-cols-2 gap-2">
-            <Link to={`/pools/${position.poolId}`} className="btn-secondary text-center">Remove Liquidity</Link>
+            <Link to={`/pools/${position.poolId}?tab=remove`} className="btn-secondary text-center">Remove Liquidity</Link>
             <div className="flex gap-2">
               <input className="input flex-1" placeholder="Recipient address" value={recipient} onChange={(e) => setRecipient(e.target.value)} />
               <button className="btn-secondary" onClick={onTransfer}>Transfer NFT</button>

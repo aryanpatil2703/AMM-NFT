@@ -1,54 +1,109 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCurrentAccount, useSignAndExecuteTransaction } from '@mysten/dapp-kit';
-import { Transaction } from '@mysten/sui/transactions';
-import { bcs } from '@mysten/sui/bcs';
-import { SUI_CONFIG, MODULES, FEE_TIERS, DEMO_TOKENS } from '../config/constants';
-import { getFullFunctionName, parseSuiAmount } from '../lib/sui';
+import { SUI_CONFIG, FEE_TIERS } from '../config/constants';
+import { parseSuiAmount, selectCoinsWithBalance } from '../lib/sui';
+import { Factory } from '../lib/contracts/Factory';
+import { useTokens } from '../hooks/useTokens';
+import { SuiClient } from '@mysten/sui.js/client';
+import { findPoolsForPair, poolCache } from '../lib/poolDiscovery';
+import { TokenSymbol } from '../components/TokenSymbol';
 
 export function CreatePool() {
   const account = useCurrentAccount();
   const { mutate: signAndExecute } = useSignAndExecuteTransaction();
+  const queryClient = useQueryClient();
+  const { tokens, isLoading: tokensLoading } = useTokens();
 
-  const initialXToken = DEMO_TOKENS[0] || ({ address: '', symbol: 'N/A', name: 'N/A', decimals: 9 } as any);
-  const initialYToken = DEMO_TOKENS[1] || DEMO_TOKENS[0] || ({ address: '', symbol: 'N/A', name: 'N/A', decimals: 9 } as any);
+  const initialXToken = tokens[0] || ({ address: '', symbol: 'N/A', name: 'N/A', decimals: 9 } as any);
+  // If we only have 1 token (SUI), don't default Y to SUI as well. Leave it empty.
+  const initialYToken = tokens.length > 1 ? tokens[1] : ({ address: '', symbol: 'Select Token', name: '', decimals: 9 } as any);
+  
   const [tokenX, setTokenX] = useState(initialXToken);
   const [tokenY, setTokenY] = useState(initialYToken);
   const [feeTier, setFeeTier] = useState(FEE_TIERS[1]); // 0.3%
   const [initialX, setInitialX] = useState('');
   const [initialY, setInitialY] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>('');
+
+  const suiClient = useMemo(
+    () =>
+      new SuiClient({
+        url: SUI_CONFIG.rpcUrl,
+      }),
+    []
+  );
 
   const handleCreatePool = async () => {
+    setError('');
+
     if (!account) {
-      alert('Please connect your wallet');
+      setError('Please connect your wallet');
       return;
     }
 
-    if (!initialX || !initialY || parseFloat(initialX) <= 0 || parseFloat(initialY) <= 0) {
-      alert('Please enter valid initial liquidity amounts');
+    // Initial liquidity is optional, but if provided must be non-negative
+    if ((initialX && parseFloat(initialX) < 0) || (initialY && parseFloat(initialY) < 0)) {
+      setError('Initial liquidity amounts cannot be negative');
+      return;
+    }
+
+    if (!tokenX || !tokenY || !tokenX.address || !tokenY.address) {
+      setError('Please select valid tokens for the pool');
+      return;
+    }
+
+    if (tokenX.address === tokenY.address) {
+      setError('Token X and Token Y must be different');
       return;
     }
 
     try {
       setLoading(true);
 
-      const tx = new Transaction();
-      
+      // Ensure pool does not already exist for this pair and fee tier
+      const existingPools = await findPoolsForPair(suiClient, tokenX.address, tokenY.address);
+      const duplicate = existingPools.find((p) => p.feeTier === feeTier.bps);
+      if (duplicate) {
+        setError('A pool for this pair and fee tier already exists');
+        setLoading(false);
+        return;
+      }
+
       const amountXRaw = parseSuiAmount(initialX, tokenX.decimals);
       const amountYRaw = parseSuiAmount(initialY, tokenY.decimals);
 
+      // Select coins if amounts > 0
+      let coinXIds: string[] = [];
+      if (BigInt(amountXRaw) > BigInt(0)) {
+        coinXIds = await selectCoinsWithBalance(
+          suiClient,
+          account.address,
+          tokenX.address,
+          BigInt(amountXRaw)
+        );
+      }
+
+      let coinYIds: string[] = [];
+      if (BigInt(amountYRaw) > BigInt(0)) {
+        coinYIds = await selectCoinsWithBalance(
+          suiClient,
+          account.address,
+          tokenY.address,
+          BigInt(amountYRaw)
+        );
+      }
+
       // Call PoolFactory::create_pool
-      // Signature: create_pool(factory, token_x, token_y, fee_bps, initial_x, initial_y, ctx)
-      tx.moveCall({
-        target: getFullFunctionName(MODULES.POOL_FACTORY, 'create_pool') as `${string}::${string}::${string}`,
-        arguments: [
-          tx.object(SUI_CONFIG.factoryId || ''), // factory: &mut Factory
-          tx.pure(bcs.Address.serialize(tokenX.address)), // token_x: address
-          tx.pure(bcs.Address.serialize(tokenY.address)), // token_y: address
-          tx.pure(bcs.U64.serialize(feeTier.bps.toString())), // fee_bps: u64
-          tx.pure(bcs.U128.serialize(amountXRaw)), // initial_x: u128
-          tx.pure(bcs.U128.serialize(amountYRaw)), // initial_y: u128
-        ],
+      const tx = Factory.createPool({
+        tokenXType: tokenX.address,
+        tokenYType: tokenY.address,
+        coinXIds,
+        coinYIds,
+        feeBps: feeTier.bps,
+        initialX: amountXRaw,
+        initialY: amountYRaw,
       });
 
       signAndExecute(
@@ -59,18 +114,22 @@ export function CreatePool() {
           onSuccess: (result: any) => {
             console.log('Pool created:', result);
             alert('Pool created successfully! Transaction: ' + result.digest);
+            poolCache.invalidate();
+            queryClient.invalidateQueries({ queryKey: ['balance'] });
+            queryClient.invalidateQueries({ queryKey: ['allTokens'] });
+            queryClient.invalidateQueries({ queryKey: ['positions'] });
             setInitialX('');
             setInitialY('');
           },
           onError: (error: any) => {
             console.error('Pool creation failed:', error);
-            alert('Failed to create pool: ' + error.message);
+            setError('Failed to create pool: ' + error.message);
           },
         }
       );
     } catch (error: any) {
       console.error('Error building transaction:', error);
-      alert('Error: ' + error.message);
+      setError('Error: ' + error.message);
     } finally {
       setLoading(false);
     }
@@ -82,49 +141,98 @@ export function CreatePool() {
 
       <div className="card">
         <div className="space-y-6">
+          {error && (
+            <div className="p-3 bg-red-900/40 border border-red-500/60 rounded text-sm text-red-200">
+              {error}
+            </div>
+          )}
           {/* Token X */}
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">Token X</label>
-            {DEMO_TOKENS.length > 0 ? (
-              <select
-                className="input w-full"
-                value={tokenX.address}
-                onChange={(e) => {
-                  const token = DEMO_TOKENS.find((t) => t.address === e.target.value);
-                  if (token) setTokenX(token);
-                }}
-              >
-                {DEMO_TOKENS.map((token) => (
-                  <option key={token.address} value={token.address}>
-                    {token.symbol} - {token.name}
-                  </option>
-                ))}
-              </select>
+            {tokensLoading ? (
+              <div className="input w-full">Loading tokens...</div>
             ) : (
-              <div className="input w-full">No tokens configured</div>
+              <div className="space-y-2">
+                <select
+                  className="input w-full"
+                  value={tokenX.address}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === 'custom') {
+                      setTokenX({ ...tokenX, address: '' });
+                    } else {
+                      const next = tokens.find((t) => t.address === val) || tokens[0];
+                      setTokenX(next);
+                      if (next.address === tokenY.address) {
+                        const other = tokens.find((t) => t.address !== next.address) || next;
+                        setTokenY(other);
+                      }
+                    }
+                  }}
+                >
+                  {tokens.map((token) => (
+                    <option key={token.address} value={token.address}>
+                      {token.symbol} - {token.name}
+                    </option>
+                  ))}
+                  <option value="custom">+ Import Custom Token</option>
+                </select>
+                
+                {(!tokens.find(t => t.address === tokenX.address) || tokenX.address === '') && (
+                  <input 
+                    type="text" 
+                    placeholder="Enter Token X Address (0x...)"
+                    className="input w-full text-sm font-mono"
+                    value={tokenX.address}
+                    onChange={(e) => setTokenX({ ...tokenX, address: e.target.value, symbol: 'CUSTOM', name: 'Custom Token' })}
+                  />
+                )}
+              </div>
             )}
           </div>
 
           {/* Token Y */}
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">Token Y</label>
-            {DEMO_TOKENS.length > 0 ? (
-              <select
-                className="input w-full"
-                value={tokenY.address}
-                onChange={(e) => {
-                  const token = DEMO_TOKENS.find((t) => t.address === e.target.value);
-                  if (token) setTokenY(token);
-                }}
-              >
-                {DEMO_TOKENS.map((token) => (
-                  <option key={token.address} value={token.address}>
-                    {token.symbol} - {token.name}
-                  </option>
-                ))}
-              </select>
+            {tokensLoading ? (
+              <div className="input w-full">Loading tokens...</div>
             ) : (
-              <div className="input w-full">No tokens configured</div>
+              <div className="space-y-2">
+                <select
+                  className="input w-full"
+                  value={tokenY.address}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === 'custom') {
+                      setTokenY({ ...tokenY, address: '' });
+                    } else {
+                      const next = tokens.find((t) => t.address === val) || tokens[1] || tokens[0];
+                      setTokenY(next);
+                      if (next.address === tokenX.address) {
+                        const other = tokens.find((t) => t.address !== next.address) || next;
+                        setTokenX(other);
+                      }
+                    }
+                  }}
+                >
+                  {tokens.map((token) => (
+                    <option key={token.address} value={token.address}>
+                      {token.symbol} - {token.name}
+                    </option>
+                  ))}
+                  <option value="custom">+ Import Custom Token</option>
+                </select>
+                
+                {(!tokens.find(t => t.address === tokenY.address) || tokenY.address === '') && (
+                  <input 
+                    type="text" 
+                    placeholder="Enter Token Y Address (0x...)"
+                    className="input w-full text-sm font-mono"
+                    value={tokenY.address}
+                    onChange={(e) => setTokenY({ ...tokenY, address: e.target.value, symbol: 'CUSTOM', name: 'Custom Token' })}
+                  />
+                )}
+              </div>
             )}
           </div>
 
@@ -158,8 +266,8 @@ export function CreatePool() {
             
             <div className="space-y-3">
               <div>
-                <label className="block text-sm text-gray-300 mb-1">
-                  Amount {tokenX.symbol}
+                <label className="block text-sm text-gray-300 mb-1 flex items-center gap-1">
+                  Amount <TokenSymbol type={tokenX.address} />
                 </label>
                 <input
                   type="number"
@@ -171,8 +279,8 @@ export function CreatePool() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-300 mb-1">
-                  Amount {tokenY.symbol}
+                <label className="block text-sm text-gray-300 mb-1 flex items-center gap-1">
+                  Amount <TokenSymbol type={tokenY.address} />
                 </label>
                 <input
                   type="number"
@@ -186,7 +294,7 @@ export function CreatePool() {
 
             {initialX && initialY && (
               <div className="mt-3 text-sm text-gray-400">
-                Initial price: 1 {tokenX.symbol} = {(parseFloat(initialY) / parseFloat(initialX)).toFixed(4)} {tokenY.symbol}
+                Initial price: 1 <TokenSymbol type={tokenX.address} /> = {(parseFloat(initialY) / parseFloat(initialX)).toFixed(4)} <TokenSymbol type={tokenY.address} />
               </div>
             )}
           </div>

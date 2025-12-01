@@ -90,7 +90,7 @@ module amm::comprehensive_integration_tests {
             // LP1 should get ~60% of fees, LP2 ~40%
             assert!(lp1_fee_x > lp2_fee_x, 1);
             
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
             ts::return_shared(fee_store);
         };
         
@@ -124,7 +124,7 @@ module amm::comprehensive_integration_tests {
             // K should grow due to accumulated fees
             assert!(k_final > k_initial, 2);
             
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
         };
         
         ts::end(scenario);
@@ -164,7 +164,7 @@ module amm::comprehensive_integration_tests {
                 i = i + 1;
             };
             
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
         };
         
         ts::end(scenario);
@@ -215,7 +215,7 @@ module amm::comprehensive_integration_tests {
             let total_collected = lp_fee + proto_fee + creator_fee;
             assert!(total_collected == expected_fee, 4);
             
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
             ts::return_shared(fee_store);
         };
         
@@ -282,7 +282,7 @@ module amm::comprehensive_integration_tests {
             // (actual IL calculation depends on implementation)
             
             LPPositionNFT::transfer_position(position, LP1);
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
             ts::return_shared(nft_store);
             ts::return_shared(fee_store);
         };
@@ -355,7 +355,7 @@ module amm::comprehensive_integration_tests {
             assert!(lp_after >= lp_before, 5);
             
             LPPositionNFT::transfer_position(position, LP1);
-            LiquidityPool::transfer_pool(pool, ADMIN);
+            LiquidityPool::share_pool(pool);
             ts::return_shared(nft_store);
             ts::return_shared(fee_store);
         };
@@ -378,7 +378,7 @@ module amm::comprehensive_integration_tests {
         // Create multiple pools - access factory
         ts::next_tx(&mut scenario, ADMIN);
         {
-            let mut factory = ts::take_from_sender<Factory>(&scenario);
+            let mut factory = ts::take_shared<Factory>(&scenario);
             let ctx = ts::ctx(&mut scenario);
             PoolFactory::create_pool(
                 &mut factory,
@@ -408,7 +408,7 @@ module amm::comprehensive_integration_tests {
             let pool_info = PoolFactory::get_pool_info(&factory, TOKENX, TOKENY, 30u64);
             assert!(pool_info.is_some(), 7);
             
-            ts::return_to_sender(&scenario, factory);
+            ts::return_shared(factory);
         };
         
         ts::end(scenario);
